@@ -10,6 +10,7 @@ import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon } from '@/shared/ui/ico
 
 import { SliderContents, type SliderContentsEntry } from './components/slider-contents';
 import styles from './NotebookSlider.module.css';
+import { useProjectHash } from '../../../../lib/useProjectHash';
 
 /** One project's page and its Details dialog, rendered on the server */
 export type Slide = {
@@ -219,6 +220,13 @@ export function NotebookSlider({ slides, sizer, contents, labels }: NotebookSlid
       snapBack();
     }
   };
+
+  // "#tav-ii" opens the project's page at once, its heading focused (page k = Tav. k)
+  useProjectHash((tav) => {
+    timers.current.forEach(clearTimeout);
+    focusTarget.current = 'heading';
+    commit(Math.min(tav, last));
+  });
 
   const openDetails = (index: number) => {
     if (moved.current || busy.current) return;

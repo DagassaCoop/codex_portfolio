@@ -1,0 +1,1 @@
+export { MyPath } from './MyPath';

@@ -50,7 +50,7 @@
     'rail main' 1fr
     'rail footer' auto
     / 72px minmax(0, 1fr);
-  max-width: 1440px;
+  max-width: 1296px;
   margin: 0 auto;
   border: 1px solid var(--ink);
   background: var(--paper);

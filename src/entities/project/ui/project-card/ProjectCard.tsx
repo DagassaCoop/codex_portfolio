@@ -15,6 +15,7 @@ import {
   type CardLayout,
 } from '@/shared/ui/card';
 
+import { projectHref } from '../../lib/anchor';
 import { ProjectPreview } from '../project-preview';
 import styles from './ProjectCard.module.css';
 import type { Project } from '../../model/projects';
@@ -27,7 +28,7 @@ type ProjectCardProps = {
 };
 
 /**
- * A project's tavola card (kit Card, DESIGN.md §6), linking to its case study: the preview with
+ * A project's tavola card (kit Card, DESIGN.md §6), linking to its page in the Projects notebook: the preview with
  * the tavola number and the project's domain, the label, title and summary, the stack, then years
  * and company.
  * The tag, the caption and the foot are upper-case, as on the design (the kit does not transform them).
@@ -43,14 +44,13 @@ export function ProjectCard({ project, layout, className }: ProjectCardProps) {
   const company = 'company' in project ? project.company : tCard('personal');
 
   return (
-    // Case studies are built in M5; until then the link opens the 404 page
     <Card link="title" layout={layout} className={className}>
       <CardMedia tag={`TAV. ${toRoman(tav)}`} caption={t('domain').toUpperCase()}>
         <ProjectPreview slug={slug} />
       </CardMedia>
       <CardBody className={styles.body}>
         <span className={`cx-label ${styles.label}`}>{t('label')}</span>
-        <CardTitle href={`/work/${slug}`}>{t('title')}</CardTitle>
+        <CardTitle href={projectHref(tav)}>{t('title')}</CardTitle>
         <p className="cx-small">{t('summary')}</p>
         <BadgeList
           className={styles.stack}

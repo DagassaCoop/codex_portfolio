@@ -1,0 +1,29 @@
+/* An About section's head (About page design; DESIGN.md §1.9 for breakpoints and padding) */
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 24px;
+  padding: 40px 32px 24px;
+}
+
+.folio {
+  color: var(--sanguine);
+}
+
+.sheet {
+  margin-left: auto;
+}
+
+@media (width <= 1024px) {
+  .head {
+    padding-inline: 24px;
+  }
+}
+
+@media (width <= 600px) {
+  .head {
+    padding-inline: 16px;
+  }
+}

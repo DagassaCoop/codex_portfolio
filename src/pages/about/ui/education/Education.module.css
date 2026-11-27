@@ -1,0 +1,67 @@
+/*
+ * Fol. 03.3 — Education (About page design, section 3.3; DESIGN.md §1.9 for breakpoints and
+ * padding).
+ */
+
+/* A line above; the 12 columns behind in sepia at 12% (decor) */
+.section {
+  border-top: 1px solid var(--ink);
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--sepia) 12%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: calc(100% / 12) 100%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 32px 24px;
+  align-items: start;
+  padding: 0 32px 56px;
+}
+
+.degree {
+  grid-column: 1 / span 5;
+}
+
+.certificates {
+  display: flex;
+  flex-direction: column;
+  grid-column: 7 / span 6;
+  gap: 12px;
+  min-width: 0;
+}
+
+.columnHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.columnTitle {
+  margin: 0;
+}
+
+/* ---------- Tablet: one column ---------- */
+
+@media (width <= 1024px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 24px;
+  }
+
+  .degree,
+  .certificates {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Phone ---------- */
+
+@media (width <= 600px) {
+  .grid {
+    padding-inline: 16px;
+  }
+}

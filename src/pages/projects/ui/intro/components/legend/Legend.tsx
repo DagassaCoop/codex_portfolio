@@ -17,20 +17,16 @@ const DIRECTIONS: readonly { direction: ProjectDirection; letter: string }[] = [
 
 const STATUSES = ['wip', 'draft'] as const;
 
-type LegendProps = {
-  className?: string;
-};
-
 /**
  * The legend beside the intro (Projects page design): the four directions of work as kit Item
  * rows, each with the number of projects in it (from the data), then the two status badges the
  * notebook uses.
  */
-export function Legend({ className }: LegendProps) {
+export function Legend() {
   const t = useTranslations('projectsPage.intro.legend');
 
   return (
-    <aside aria-labelledby="projects-legend" className={clsx(styles.legend, className)}>
+    <aside aria-labelledby="projects-legend" className={styles.legend}>
       <div className={styles.head}>
         <h2 id="projects-legend" className="cx-label">
           {t('title', { count: DIRECTIONS.length })}

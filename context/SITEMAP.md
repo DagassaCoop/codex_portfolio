@@ -36,6 +36,7 @@ Rules:
 | `meta` | `<title>` and description (`src/app/layouts/LocaleLayout.tsx`) | [done] |
 | `layout` | the page frame and the global widgets (§3) | [done] frame, header, nav, mobile menu, rail, footer |
 | `home` | Home page (`src/pages/home`): `home.hero`, `home.work`, `home.services`, `home.experience` | [done] (the contact section is G3, M7) |
+| `aboutPage` | About page (`src/pages/about`): `aboutPage.meta`, `aboutPage.intro`, `aboutPage.path`, `aboutPage.toolbox`, `aboutPage.education` | [done] |
 | `projectsPage` | Projects page (`src/pages/projects`): `projectsPage.meta`, `projectsPage.intro`, `projectsPage.notebook` (`.slider`: tablets and phones) | [done] |
 | `contact` | The contact section and form (`src/widgets/contact-section`) | [done] |
 | `experience` | Job and study copy by id: `experience.<id>.{role,points}` (`src/entities/experience`) | [done] |
@@ -50,7 +51,7 @@ Rules:
 | --- | --- | --- | --- |
 | `/[locale]` | Home | Hero (Fol. 01), Selected work (Fol. 02, 3 × Tav.), What I do (Fol. 03r), Experience (Fol. 03v) | [done] (M3), see §4 |
 | `/[locale]/projects` | Projects | Fol. 02 index of tavole; the notebook (Fol. 02.1) | [in progress] (M4), see §5. No case-study pages (M5 dropped 2026-11-26) |
-| `/[locale]/about` | About | Skills / Experience / Education | [todo] (M6) |
+| `/[locale]/about` | About | Fol. 03 biography; Fol. 03.1 My Path (map + city files); Fol. 03.2 Toolbox; Fol. 03.3 Education (degree, certificates) | [done] (M6), see §6 |
 | `*` | 404 | Empty state | [todo] (M9) |
 
 `/` redirects to `/en` (`proxy.ts`).
@@ -172,7 +173,7 @@ Copy is taken from the Home design for now, like the hero's.
 | Card: label, title, summary | copy | `projects.<slug>.{label,title,summary}` | [done]. ⚠ Tav. I mentions the brand count (PROJECT_OVERVIEW.md §5 concept rule) |
 | Card foot for a project without a company: "Personal" | copy | `projectCard.personal` | [done] |
 | Stack "…" button name "Show all 5 technologies" (tablets, when the stack would wrap) | copy | `projectCard.showStack` (`{count}`) | [done] |
-| Card link → the case study | data | `/work/<slug>`, on the title, stretched over the card | [done]. ⚠ Still points to `/work/<slug>` (404); moves to the project's notebook page in M4 stage 4 (case studies dropped). The link's name is the title |
+| Card link → the project's page in the Projects notebook | data | `projectHref(tav)` → `/projects#tav-ii` (`src/entities/project/lib/anchor.ts`), on the title, stretched over the card | [done]. The link's name is the title |
 | Card previews (stacked plates, radial tree, AngularJS → Vue) | decor (`aria-hidden`), labels not translated | `src/entities/project/ui/project-card/components/project-preview` | [done]. ⚠ Tav. I draws "×5" (concept rule). Tav. IV–VII have no drawing yet: hatched placeholder (`TODO(design)`) |
 
 ### Fol. 03r · What I do — `src/pages/home/ui/services` [done]
@@ -195,7 +196,7 @@ Copy is taken from the Home design for now, like the sections above.
 | --- | --- | --- | --- |
 | Folio "Fol. 03v", sheet label "Experience · 2018 — 2026" | copy + data | `home.experience.{folio,sheet}`; the years are the first start and the last end in `experience` | [done] |
 | Heading "Where I’ve built" | copy | `home.experience.title` | [done] |
-| "About me" → `/about` (Primary button) | copy | `home.experience.about` | [done]. The About page is M6 (404 until then) |
+| "About me" → `/about` (Primary button) | copy | `home.experience.about` | [done] |
 | Spec sheet: headers, row labels and values, the note under "Countries worked in" | copy | `home.experience.spec.{spec,value}`, `home.experience.spec.rows.<key>.{label,value,note}`; row order and the accent row in `SpecTable.tsx` | [done]. Values are copy, not computed. ⚠ "Production brands, one codebase: 5" (concept rule covers only the hero and illustrations) |
 | Spec sheet caption "Tav. — specifica dell’autore" | decor (Italian), not translated | `CAPTION` in `SpecTable.tsx` | [done] |
 | "Your team?" with "Let’s talk ↗" → `#contact`, year "next" | copy | `home.experience.next.{year,title,link}` | [done]. `#contact` is M7 |
@@ -256,3 +257,67 @@ Desktop: a spread per project with a 3D page turn (`components/notebook-spread`,
 | Slide card: "Project II", numeral (decor), title, drawing + status badge, task | copy + data | as on the spread (`project.tag`, `projects.<slug>.{title,task}`, `status`) | [done] |
 | "Details" (name "Open details: Life Focus Tree"), counter "Project II of VII" / "Contents", announcement "Project II of VII: Life Focus Tree" | copy | `projectsPage.notebook.slider.{details,detailsLabel,counterContents,counterProject,announceProject}`; Prev / Next / Contents from `controls` | [done] |
 | Details dialog: label "Project II · Personal", title, close "Close details"; body and links as on the spread | copy | `project.{tag,commercial,personal}`, `projects.<slug>.title`, `projectsPage.notebook.slider.close` | [done] |
+| Anchors `#tav-i` … `#tav-vii` just above the book: `/projects#tav-ii` scrolls to the notebook and opens it on Tav. II (heading focused); a later hash change does the same | data | `projectAnchor` / `parseProjectAnchor` (`src/entities/project/lib/anchor.ts`); `useProjectHash` (`src/pages/projects/lib`) | [done] |
+
+---
+
+## 6. About (`src/pages/about`)
+
+About page design on the canvas (`project/About.dc.html`). Copy is taken from the design for now.
+
+| Content | Kind | Where | Status |
+| --- | --- | --- | --- |
+| `<title>` "About — Dmytro Bondar" | copy | `aboutPage.meta.title` | [done] |
+
+### Fol. 03 · About the author — `src/pages/about/ui/bio` [done]
+
+In the shared first section of inner pages, `src/widgets/page-intro` (also used by Projects Fol. 02).
+
+| Content | Kind | Where | Status |
+| --- | --- | --- | --- |
+| Folio "Fol. 03", sheet label "Auctor · About the author", breadcrumb "Codex / Fol. 03 · About", h1 "About" | copy | `aboutPage.intro.{folio,sheet,breadcrumb.*,title}` | [done] |
+| Dimension "DMYTRO BONDAR · FRONTEND / FULLSTACK" | copy + data (decor, `aria-hidden`) | `aboutPage.intro.dimension` (`{name}` ← `siteConfig.author.name`), upper-cased | [done] |
+| Lead and two paragraphs | copy | `aboutPage.intro.{lead,body}` (`body` is an array, read with `t.raw`) | [done]. ⚠ The second paragraph mentions the multi-brand platform and the brand template (concept rule covers only the hero and illustrations) |
+| Facts: Based in, Experience, Core stack, Education (list name "In brief") | copy + data | `aboutPage.intro.facts.*`; Core stack from `siteConfig.stack.main` | [done]. "4+ years · 3 countries" is copy, not computed |
+| Availability badge, "CV · PDF ↓" (downloads) | data + copy | `siteConfig.available`; `aboutPage.intro.{available,unavailable,cv}`; `siteConfig.links.cv` | [done]. "My path ↓" (Primary) removed 2026-11-27: one Primary per screen (DESIGN.md §0.6) |
+| Marginalia "— chi costruisce le fondamenta." | decor (Italian, `aria-hidden`), not translated | `MARGINALIA` in `Bio.tsx` | [done] |
+| Portrait: "Fig. 1", plate note "Ritratto · 4 : 5" (decor), 4:5 frame with crop marks, caption "Dmytro Bondar, Toronto", year (decor) | copy + data | `aboutPage.intro.photo.{fig,caption}`; `PLATE_NOTE`, `PHOTO_YEAR` in `components/portrait/Portrait.tsx` | [done]. ⚠ TODO(content): the photo; the frame shows the kit's hatched placeholder (`aria-hidden`) |
+
+### Fol. 03.1 · My Path — `src/pages/about/ui/my-path` [done]
+
+Desktops: a plate carrée map (Ukraine → Ireland → Canada) with the route and a pinned note per country. Tablets and phones (≤ 1024px): the countries as panels, newest on top (`components/path-stack`), each drawn larger with its note, a strip with the move between them and one thread through the cities. Each note opens the country's file in a dialog (`components/city-files`, a provider shared by both figures). The places are data in `src/pages/about/model/cities.ts` (country, coordinates, which `experience` entries were there); the jobs, dates and stack come from `src/entities/experience`.
+
+| Content | Kind | Where | Status |
+| --- | --- | --- | --- |
+| Folio "Fol. 03.1", h2 "My Path", "Iter · 2018 — 2026" | copy + data | `aboutPage.path.{folio,title,sheet}`; years from the cities' entries | [done] |
+| Figure name "Map of my path: Ukraine → Ireland → Canada", head "Fig. 2 — Mappa dell’iter" (decor, Italian) and "Plate carrée · Ukraine → Ireland → Canada" | copy | `aboutPage.path.{mapLabel,route}`; `FIG_TITLE` in `MyPath.tsx` | [done] |
+| The map: graticule, coastlines, borders, degrees, route with "2022 · 2 910 KM", cities "I · UKRAINE", strings to the notes | decor (`aria-hidden`) | geometry in `components/path-map/pathMap.paths.ts` (from the design file by script); points, routes, distances in `PathMap.tsx`; move years from the data; country names `aboutPage.path.countries.<code>` | [done] |
+| Notes: "Loc. I", years ("2025 — now"), country, "Company · Role" or "Companies · 2 roles", "Open the file →" (buttons) | data + copy | `aboutPage.path.note.*`; companies from `experience`, roles `experience.<id>.role`; positions and tilt `NOTES` in `MyPath.tsx` | [done] |
+| Legend: country, move, coastline, border; "3 countries · 2018 — 2026" | copy + data | `aboutPage.path.legend.*` | [done] |
+| File (dialog): "Loc. I · Kharkiv · 49.99° N · 36.23° E", the country (title), "Close the file" | copy + data | `aboutPage.path.file.{label,close}`, `cities.<key>.name`, `coords` in the model | [done] |
+| File body: years · what they were ("Studies and the first commercial work", or the length, or "2 roles"), outlined numeral (decor), summary | copy + data | `aboutPage.path.cities.<key>.{span,summary}` (`span` takes `{length}` / `{roles}`) | [done] |
+| Each job: "01 · Contract, full-time · On-site", company (h4), role, dates · length (· place when the city has several jobs), points, stack | data + copy | `experience` entries; `experience.<id>.{role,points}`; units, formats and employment from `home.experience` | [done] |
+| "Also in Ukraine": years, school / company, role · dates · length | data + copy | `cities[].also`; `aboutPage.path.file.also` | [done] |
+| "Tavole from here": kit Item links (numeral · title · years ↗) → `/projects#tav-v` | data + copy | projects with the city's `country`; `aboutPage.path.file.tavole`; titles `projects.<slug>.title` | [done]. Were outline-badge links until 2026-11-27 |
+| Foot: "Other countries" (Prev / Next named by the neighbouring country, "Start" / "Now" at the ends), "All projects →" | copy | `aboutPage.path.file.{others,start,now,allProjects}` | [done] |
+| Panels (tablets, phones): outlines, city "TORONTO", caption "Loc. III · 43.65° N · 79.38° W", strips "↑ 2025 · 5 250 KM", the thread | decor (`aria-hidden`) + copy | outlines in `components/path-stack/pathStack.paths.ts` (from the design file by script); points, strings, thread in `PathStack.tsx`; city names `aboutPage.path.cities.<key>.name`; distances `km` in the model | [done] |
+| Panels' head "Canada ← Ireland ← Ukraine" and caption "Newest on top · open a note for the file" | copy | country names; `aboutPage.path.stackNote` | [done] |
+
+### Fol. 03.2 · Toolbox — `src/pages/about/ui/toolbox` [done]
+
+| Content | Kind | Where | Status |
+| --- | --- | --- | --- |
+| Folio "Fol. 03.2", h2 "Toolbox", "Instrumenta · 40 tools" | copy + data | `aboutPage.toolbox.{folio,title,sheet}`; the count from `toolbox` | [done] |
+| "By kind · 7 drawers", "In production and in my own projects" | copy + data | `aboutPage.toolbox.{drawers,note}` | [done] |
+| Drawers: letter A–G (decor), kind (h4), tools (badges) | data + copy | `src/pages/about/model/toolbox.ts` (names not translated); kinds `aboutPage.toolbox.kinds.<kind>` | [done] |
+
+### Fol. 03.3 · Education — `src/pages/about/ui/education` [done]
+
+| Content | Kind | Where | Status |
+| --- | --- | --- | --- |
+| Folio "Fol. 03.3", h2 "Education", "Studium · degree and certificates" | copy | `aboutPage.education.{folio,title,sheet}` | [done] |
+| Degree: "Degree" and years, "BSc" (decor), "Bachelor of Science", "Computer Science" (h4), NTU «KhPI» and its full name, Years / Length / Place | data + copy | the `khpi` entry of `experience` (school, years, length); `aboutPage.education.degree.*`; `DEGREE_MARK` in `DegreeCard.tsx` | [done] |
+| Certificates: "Certificates" and the count, static kit Item rows (number, name, issuer · year, "Verify" Mono button) | data + copy | `src/pages/about/model/certificates.ts`; `aboutPage.education.certificates.*` | [done]. ⚠ TODO(content): three placeholders from the design ("[CERTIFICATE NAME]") |
+| Certificate dialog: "Cert. 02 · issuer · year", name, the scan (A4), caption, Prev / Next ("Other certificates"), "Verify online ↗" (new tab, only with a URL) | data + copy | `aboutPage.education.certificates.file.*` | [done]. ⚠ TODO(content): the scans (hatched placeholder, `aria-hidden`) |
+| Marginalia "— imparare non finisce mai." | decor (Italian, `aria-hidden`), not translated | `MARGINALIA` in `Education.tsx` | [done] |
+

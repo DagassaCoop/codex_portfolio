@@ -1,0 +1,9 @@
+/* Fol. 03 — the biography's text measure and actions (About page design, section 3.0) */
+
+.measure {
+  max-width: 620px;
+}
+
+.actions {
+  gap: 12px;
+}

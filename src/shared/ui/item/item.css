@@ -3,6 +3,10 @@
  *
  * Grid: number (Roman) · title + badges · year and ↗.
  * Hover: sunk fill, underlined title, the arrow leaves ↗ in sanguine. Active: the number fills with ink.
+ * Only a link row reacts: a static row ([data-static], not a link) keeps the flat sheet (DESIGN.md §2).
+ *
+ * In the app: .cx-item--columns puts the title in its own 170px column and the badges beside it
+ * (under the title on phones); the title may be a heading (margin reset).
  *
  * ⚠ The kit's class-only .is-disabled maps to [data-disabled], set by the component.
  */
@@ -52,6 +56,7 @@
   }
 
   .cx-item-title {
+    margin: 0;
     font-family: var(--display);
     font-weight: 700;
     font-size: 17px;
@@ -85,28 +90,57 @@
       color var(--t);
   }
 
-  /* ---------- Hover / active. `:not([data-disabled])`: an in-progress row never reacts. ---------- */
+  /* ---------- Columns: the title in its own column, the badges beside it ---------- */
 
-  .cx-item:not([data-disabled]):hover {
+  .cx-item--columns {
+    grid-template-columns: 44px 170px minmax(0, 1fr) auto;
+  }
+
+  .cx-item--columns .cx-item-meta {
+    margin-top: 0;
+  }
+
+  @media (width <= 600px) {
+    .cx-item--columns {
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+    }
+
+    .cx-item--columns .cx-item-meta {
+      grid-row: 2;
+      grid-column: 2;
+    }
+
+    .cx-item--columns .cx-item-end {
+      grid-row: 1;
+      grid-column: 3;
+    }
+  }
+
+  /*
+   * ---------- Hover / active ----------
+   * `:not([data-disabled], [data-static])`: an in-progress row and a static row never react.
+   */
+
+  .cx-item:not([data-disabled], [data-static]):hover {
     background: var(--sunk);
   }
 
-  .cx-item:not([data-disabled]):hover .cx-item-title {
+  .cx-item:not([data-disabled], [data-static]):hover .cx-item-title {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 4px;
   }
 
-  .cx-item:not([data-disabled]):hover .cx-item-arrow {
+  .cx-item:not([data-disabled], [data-static]):hover .cx-item-arrow {
     color: var(--sanguine);
     transform: translate(3px, -3px);
   }
 
-  .cx-item:not([data-disabled]):active {
+  .cx-item:not([data-disabled], [data-static]):active {
     background: var(--sunk-2);
   }
 
-  .cx-item:not([data-disabled]):active .cx-item-num {
+  .cx-item:not([data-disabled], [data-static]):active .cx-item-num {
     background: var(--ink);
     color: var(--paper);
   }

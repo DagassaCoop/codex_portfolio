@@ -1,0 +1,30 @@
+/* A job in a city's file (About page design) */
+
+.role {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.kind {
+  color: var(--sanguine);
+}
+
+/* What was done: sanguine markers, as on the Home timeline */
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding-left: 16px;
+}
+
+.points > li::marker {
+  color: var(--sanguine);
+}
+
+.stack {
+  margin-top: 4px;
+}

@@ -1,0 +1,172 @@
+/*
+ * My Path on tablets and phones (About page design): the country panels, the strips between them,
+ * one thread through the cities. A panel is 1000 × 600 on tablets and 600 × 720 on phones; a strip
+ * is 1000 × 60 / 600 × 60; the thread's viewBox spans them all, stretched to the stack.
+ */
+
+.stack {
+  position: relative;
+}
+
+/* One drawing per size; CSS shows the one that fits */
+.phone {
+  display: none;
+}
+
+@media (width <= 600px) {
+  .tablet {
+    display: none;
+  }
+
+  .phone {
+    display: block;
+  }
+}
+
+/* The thread over the stack, under the notes */
+.thread {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.thread line {
+  stroke: var(--sanguine);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+/* ---------- A country's panel on the sheet's 40px grid (sepia at 16%) ---------- */
+
+.panel {
+  position: relative;
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--sepia) 16%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--sepia) 16%, transparent) 1px,
+      transparent 1px
+    );
+  background-position: 0 17px;
+  background-size: 40px 40px;
+}
+
+.drawing {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* "display: none" above wins over this on the other size */
+.drawing.tablet {
+  display: block;
+}
+
+@media (width <= 600px) {
+  .drawing.tablet {
+    display: none;
+  }
+}
+
+.outline,
+.string,
+.ring {
+  fill: none;
+}
+
+.outline {
+  stroke: var(--ink);
+  stroke-width: 1.1;
+  stroke-dasharray: 4 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.string {
+  stroke: var(--sanguine);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.ring {
+  stroke: var(--sanguine);
+  stroke-width: 1;
+  stroke-dasharray: 2 2;
+}
+
+.dot {
+  fill: var(--sanguine);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+
+/* The city's name on a paper halo */
+.city {
+  fill: var(--ink);
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+/*
+ * "Loc. III · 43.65° N · 79.38° W", placed clear of the panel's note: top left on tablets; on
+ * phones at the bottom, except the last panel, whose note hangs low.
+ */
+.caption {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+}
+
+/* ---------- The strip between two panels: the move ---------- */
+
+.strip {
+  position: relative;
+  aspect-ratio: 1000 / 60;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+/* The move, a caption beside the thread */
+.move {
+  position: absolute;
+  top: 50%;
+  left: var(--tablet-left);
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+/* ---------- Phone: taller panels ---------- */
+
+@media (width <= 600px) {
+  .caption {
+    inset: auto auto 12px 16px;
+  }
+
+  .panel2 .caption {
+    top: 12px;
+    bottom: auto;
+  }
+
+  .strip {
+    aspect-ratio: 600 / 60;
+  }
+
+  .move {
+    right: var(--phone-right);
+    left: auto;
+  }
+}

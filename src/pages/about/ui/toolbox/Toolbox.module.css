@@ -1,0 +1,56 @@
+/*
+ * Fol. 03.2 — Toolbox (About page design, section 3.2; DESIGN.md §1.9 for breakpoints and padding).
+ */
+
+/* A line above; the sheet's 40px drawing grid behind (decor), sepia at 16% */
+.section {
+  border-top: 1px solid var(--ink);
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--sepia) 16%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--sepia) 16%, transparent) 1px,
+      transparent 1px
+    );
+  background-position: 0 17px;
+  background-size: 40px 40px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 32px 56px;
+}
+
+.listHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.listTitle {
+  margin: 0;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (width <= 1024px) {
+  .body {
+    padding-inline: 24px;
+  }
+}
+
+/* ---------- Phone ---------- */
+
+@media (width <= 600px) {
+  .body {
+    padding-inline: 16px;
+  }
+}

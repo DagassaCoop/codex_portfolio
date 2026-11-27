@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
 
-import { projects } from '@/entities/project';
+import { projectAnchor, projects } from '@/entities/project';
 import { toRoman } from '@/shared/lib/roman';
 
 import { NotebookSlider, type Slide } from './components/notebook-slider';
@@ -116,6 +116,11 @@ export function Notebook() {
           <span className={styles.forSlider}>{t('slider.marginalia')}</span>
         </span>
       </div>
+
+      {/* "/projects#tav-ii" scrolls here; the notebook opens on that project (useProjectHash) */}
+      {projects.map((project) => (
+        <span key={project.slug} id={projectAnchor(project.tav)} className={styles.anchor} />
+      ))}
 
       <div className={clsx(styles.body, styles.forSpread)}>
         <NotebookSpread

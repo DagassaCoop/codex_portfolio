@@ -1,0 +1,75 @@
+/* The body of a city's file (About page design, the My Path dialog) */
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
+}
+
+/* The place's number in outline (decor) */
+.numeral {
+  flex: none;
+  color: transparent;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 56px;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  -webkit-text-stroke: 1.2px var(--ink);
+}
+
+/* Jobs and other entries, between --line rules */
+.sections {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--line);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.kind {
+  margin: 0;
+  color: var(--sanguine);
+}
+
+.also {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.alsoRow {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+
+.alsoBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+/* ---------- Tavole from here: kit Item links to the notebook ---------- */
+
+.tavole {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tavole h4 {
+  margin: 0;
+}

@@ -1,0 +1,47 @@
+/* The author's facts (About page design): a 2 × 2 table, lines in --line inside an ink frame */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border: 1px solid var(--ink);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.cell:nth-child(odd) {
+  border-right: 1px solid var(--line);
+}
+
+.cell:nth-child(-n + 2) {
+  border-bottom: 1px solid var(--line);
+}
+
+/* Values read in ink, on the kit's type (h4 / small) */
+.value {
+  margin: 0;
+  color: var(--ink);
+}
+
+/* ---------- Phone: one column ---------- */
+
+@media (width <= 600px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cell:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .cell:not(:last-child) {
+    border-bottom: 1px solid var(--line);
+  }
+}

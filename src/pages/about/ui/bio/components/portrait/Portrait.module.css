@@ -1,0 +1,75 @@
+/* The author's portrait (About page design, section 3.0) */
+
+.portrait {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+/* The frame sits 16px inside four crop marks */
+.plate {
+  position: relative;
+  padding: 16px;
+}
+
+.corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid var(--ink);
+}
+
+.topLeft {
+  top: 0;
+  left: 0;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.topRight {
+  top: 0;
+  right: 0;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.bottomLeft {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.bottomRight {
+  right: 0;
+  bottom: 0;
+  border-right-width: 1.5px;
+  border-bottom-width: 1.5px;
+}
+
+.frame {
+  border: 1px solid var(--ink);
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ink);
+}
+
+/* ---------- Tablet and phone: under the text, 420px at most ---------- */
+
+@media (width <= 1024px) {
+  .portrait {
+    max-width: 420px;
+  }
+}

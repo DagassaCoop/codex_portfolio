@@ -21,9 +21,9 @@
 
 _A snapshot. Overwrite it, don't append to it._
 
-- **Phase:** M4 Projects (branch `ui/projects`). M3 (Home) and M7 stage 1 (contact form) are done and waiting for review.
-- **Now:** M4 stages 1–3 are done and waiting for review: route, data and intro; the notebook on desktops (spread, 3D page turn); on tablets and phones (slider with swipe, Details dialog). Kit overlays (Dialog, Sheet, Toast) now sit above raised page elements.
-- **Next:** M4 stage 4: Home cards open the project's notebook page (`/projects#…`), the notebook reads the hash; then M4 review. M7 stage 2 (Resend) waits for the API key and domain. Stages are done one at a time, each reviewed before the next (Decisions, 2026-11-21).
+- **Phase:** M6 About (on branch `ui/projects`). M4 Projects, M3 Home and M7 stage 1 are done and waiting for review.
+- **Now:** M6 (About) is done and waiting for review, now with the design's added sections: Toolbox (Fol. 03.2), Education (Fol. 03.3, degree and certificates with a dialog) and My Path's tablet / phone panels. M4 Projects is waiting for review too.
+- **Next:** reviews of M4 and M6; then M8 (command palette) or M9 (404). Waiting on the author: the portrait, the certificates (names, issuers, years, URLs, scans), real project URLs (Tav. I, II, IV, V), drawings (Tav. IV–VII). M7 stage 2 (Resend) waits for the API key and domain. Stages are done one at a time, each reviewed before the next (Decisions, 2026-11-21).
 - **Blocked by:** nothing.
 
 ---
@@ -36,9 +36,9 @@ _A snapshot. Overwrite it, don't append to it._
 | M1 | Foundation: kit styles + `shared/ui` components on Base UI, with stories | [in progress] | Two passes: base first, the rest later (Decisions, 2026-11-19). Base pass stages: 1 Styles [done] · 2 Actions [done] · 3 Forms [done] · 4 Data display [done] · 5 Navigation [done] · 6 Feedback [done]. Later pass [todo]; done early: Dialog and Sheet (M2), Table and Trace (M3); new in M3: Badge list |
 | M2 | Global layout: header, mobile menu, social rail, footer stamp, locale switch | [done] | 2026-11-21. Stages: 1 Page frame [done] · 2 Header + monogram [done] · 3 Social rail [done] · 4 Footer stamp [done] · 5 Mobile menu + Dialog in the kit [done]. Command palette (M8) and the toast provider wait (Decisions, 2026-11-21) |
 | M3 | Home (`/[locale]`) | [in progress] | Hero: 1 Section + text column [done] · 2 Name [done] · 3 Rota [done]. Selected work [done]. What I do [done]. Experience [done]. Waiting for review |
-| M4 | Projects (`/[locale]/projects`) | [in progress] | Variant F · Notebook (Decisions, 2026-11-26). 1 Route, data, intro [done] · 2 Notebook, desktop spread [done] · 3 Tablet / phone slider + Details dialog [done] · 4 Home cards → notebook page [todo] |
+| M4 | Projects (`/[locale]/projects`) | [in progress] | Variant F · Notebook (Decisions, 2026-11-26). 1 Route, data, intro [done] · 2 Notebook, desktop spread [done] · 3 Tablet / phone slider + Details dialog [done] · 4 Home cards → notebook page [done] |
 | M5 | ~~Work detail / case study~~ | [dropped] | 2026-11-26: the notebook shows each project in full (Decisions) |
-| M6 | About (`/[locale]/about`) | | |
+| M6 | About (`/[locale]/about`) | [in progress] | 1 Route + biography (Fol. 03), `widgets/page-intro` [done] · 2 My Path map (Fol. 03.1) [done] · 3 City file dialog [done] · 4 Tablet / phone panels, Toolbox (03.2), Education (03.3) [done] |
 | M7 | Contact form: server action, email, spam protection | [in progress] | 1 Section + form + validation + server action + spam checks [done] · 2 Email delivery (Resend) [todo] |
 | M8 | Command palette (⌘K) | | |
 | M9 | 404 | | |
@@ -60,6 +60,78 @@ _One entry per meaningful step. Template:_
 ```
 
 <!-- entries below, newest first -->
+
+### 2026-11-27 — About brought in line with DESIGN.md; Item extended
+- **Status:** [done]
+- **What:** an audit of every About style against DESIGN.md §0–§2 (no literal colours, opacity, blur or soft shadows were found), then the author's answers applied:
+  - **Kit `Item`** (`shared/ui/item`): `layout="columns"` (`.cx-item--columns`: title in a 170px column, badges beside it, under it on phones), `titleAs` (`h3` / `h4`), static rows (`[data-static]`: a row that is not a link no longer takes the link's hover / press, DESIGN.md §2). The default row is unchanged. Stories: Columns, With action (154 story tests).
+  - **Toolbox** drawers are `Item`s with `layout="columns"`, the kind as h4. **Certificates** are static `Item`s (the number in the kit square instead of the drawn seal) with a Mono "Verify" at 44px (was `sm`, 36px). **"Tavole from here"** in the city file: kit `Item` links (numeral · title · years ↗, 68px tall) instead of outline-badge links (a badge is not interactive in the kit).
+  - **One Primary per screen (§0.6):** "My path ↓" removed from the biography (copy `aboutPage.intro.myPath` removed); the header's "Let’s talk" is the screen's Primary.
+  - **No shadows on static surfaces (§1.5, §2):** the map figure, the portrait frame, the degree card, the Toolbox and certificate lists are flat. The pinned notes are flat at rest and react as the kit's link card: hover lifts 3px with the 5px hard shadow, press sets down on `--sunk` with 1px; focus offset 3px (was 4).
+  - **Kit type (§1.7):** 13px text is `.cx-note` (was `cx-small` + 13px, 7 places); labels at the kit's 12px / 500 (were 11px / 600 or 10px); the country on a note is `cx-h3`, its foot `cx-cap`; facts' values `cx-h4` / `cx-small`; school and "Also" names `cx-h4`; the file summary the kit's `cx-body` (was 16px); degree values `cx-label`; the strip moves `cx-cap`; role points `cx-small`. Decor keeps its drawn sizes (outlined numerals, "BSc", map labels, the 128px h1).
+  - **Borders (§1.8):** the note's foot rule is solid `--line` (was dashed); the strips between panels use borders (were inset box-shadows).
+  - **Spacing (§1.8):** the 4-step scale (note padding 16 16 12, pin 16px, facts 16, portrait plate 16, figure head 12 16, plate 24, legend gaps 12 / 24, file gaps 12, section heads 40 / 24 as in §1.9, page-intro row 24 / 48 and gap 8 on phones, intro grid gap 48). Section rhythm 40 / 56 stays (§1.9). Dialog body and foot keep the kit's gap and right alignment (only wrapping added).
+- **Where:** `src/shared/ui/item/`, `src/pages/about/ui/`, `src/widgets/page-intro/ui/PageIntro.module.css`, `messages/{en,fr}.json`; docs `DESIGN.md` §6, §12; `SITEMAP.md` §6
+- **Verified:** `typecheck`, `lint`, `lint:css`, `lint:fsd`, `format:check`, `build` pass; `test:stories` 154/154. In the production build at 1440, 768 and 360: one Primary in the first screen; no box-shadow on any static element of the page (only the kit's pulsing dot); "Verify" is 44px; a note's hover shadow is the 5px card lift; the tavole are `.cx-item` links; axe (WCAG 2.2 AA) has no violations on the page, in the city file and in the certificate dialog; the Projects legend rows are now static (no hover fill).
+- **Follow-ups:** the Projects page still has `--float` on its legend list and the notebook's figure frames; apply the same rule there if wanted.
+
+### 2026-11-27 — M6 stage 4: the design's new About sections and the tablet / phone My Path
+- **Status:** [done]
+- **What:** the About design (`About.dc.html`, now with `AboutTablet` / `AboutMobile` boards rendering it at 768 and 360) gained Toolbox, Education and a new My Path for tablets and phones.
+  - **My Path, tablets and phones** (`components/path-stack`, server): instead of the world map, three country panels, newest on top (1000 × 600 on tablets, 600 × 720 on phones; outlines from the design file by script), each with its city, the string to its note and a caption with the coordinates; strips between them with the move ("↑ 2025 · 5 250 KM"); one sanguine thread through the cities over the whole stack. CSS shows the map or the panels at 1024px. Distances moved into the model (`km`, `moves()`), shared with the map.
+  - **City files refactor:** `components/city-files` is now a provider (`useOpenCityFile`) holding the dialog; `components/city-note` (client) opens a file by index and hangs either on the map (`on: 'map'`) or on a panel (`on: 'panel'`, tablet and phone positions). Both figures hold their own notes.
+  - **Shared head** `pages/about/ui/components/section-head` (folio, h2, caption) for My Path, Toolbox and Education.
+  - **Toolbox** `ui/toolbox`: "By kind · 7 drawers"; the drawers (A–G, kind as h4, tools as badges) in the kit's item frame with the float shadow, without the item hover (the rows are not links); the counts (7 drawers, 40 tools) from `model/toolbox.ts`. Phones: the tools under the kind.
+  - **Education** `ui/education`: `components/degree-card` (from the `khpi` experience entry: years, length; "BSc" outlined; Years / Length / Place as a `dl`); `components/certificates` (client: rows with a seal, name, issuer · year and "Verify", each opening a kit Dialog with the scan (A4, placeholder), Prev / Next and "Verify online ↗" when there is a URL); Italian marginalia. One column on tablets.
+  - Copy: `aboutPage.path.stackNote`, `aboutPage.toolbox`, `aboutPage.education` in EN and FR (FR drafts).
+- **Where:** `src/pages/about/{model,ui}`, `messages/{en,fr}.json`; docs `SITEMAP.md` §1, §2, §6
+- **Verified:** `typecheck`, `lint`, `lint:css`, `lint:fsd`, `format:check`, `build` pass; `test` 17/17. In the production build (Playwright) at 1440, 768 and 360: screenshots of My Path, Toolbox, Education and the certificate dialog compared with the About boards; the visible Ireland note opens its file and Esc returns focus to it in both layouts; certificate 02 opens, Next to the end leaves focus on Prev; no panel caption overlaps its note (checked by geometry); axe (WCAG 2.2 AA) has no violations on the page and in the certificate dialog; no horizontal scroll.
+- **Deviations from the design:**
+  - Panel captions are placed clear of the notes (tablets: all top left; phones: bottom, the last panel top): as drawn, the Canada caption (tablet) and the Ireland / Ukraine captions (phone) sat under their notes.
+  - The certificate dialog's Prev / Next keep their visible names (the design's "Previous certificate" labels failed axe's label-in-name check); the dialog is the kit's 620px (the design: 840).
+  - Toolbox and certificate rows use the kit item's look without its hover, as the rows are not links.
+- **Follow-ups:** TODO(content): the certificates (placeholders as on the design) and their scans; on phones the degree's facts wrap to two lines.
+
+### 2026-11-26 — M6 stages 2–3: My Path (Fol. 03.1) and the city files
+- **Status:** [done]
+- **What:** (stages 2 and 3 together: the notes on the map are the buttons that open the files, so the map alone would have had dead buttons)
+  - **Model** `pages/about/model/cities.ts`: Kharkiv, Dublin, Toronto in path order (country, coordinates, `roles` and `also` as `experience` ids); `yearsOf`, `pathYears`, `entryOf`. `lib/length.ts`: `formatLength` (the timeline's "1 yr 3 mos").
+  - **`components/path-map`** (server SVG, `aria-hidden`): graticule, coastlines and borders from the design file by script (`pathMap.paths.ts`); degrees, the two moves with year (from the data) and distance, cities with sanguine rings and labels on a paper halo, the sanguine strings to the notes (hidden on tablets). Strokes do not scale.
+  - **`components/city-files`** (client): the three notes (`components/city-note`, buttons with `aria-haspopup="dialog"`): pinned askew over the map on desktops (positions as CSS variables, straightened on hover / focus), three in a row under the map on tablets, one column on phones. Each opens a kit Dialog (620px): label "Loc. I · Kharkiv · coordinates", the country as title, the body, and a foot with Prev / Next named by the neighbouring country ("Start" / "Now" at the ends; focus moves to the other button at an end) and "All projects →".
+  - **`components/city-file`** (server, the dialog body): years · what they were, the outlined numeral, a summary, each job (`components/role-section`: kind, company h4, role, dates · length (· place when several), points with sanguine markers, stack), "Also in Ukraine" (a `dl`), "Tavole from here" (outline-badge links to `/projects#tav-…`, with the dashed focus line).
+  - **Figure:** named "Map of my path: Ukraine → Ireland → Canada"; the head strip, the plate, the legend (country, move, coastline, border; "3 countries · 2018 — 2026").
+  - "My path ↓" in the biography now lands on `#path`. `steiger.config.ts`: the `entities/experience` override is gone (About is its second consumer).
+  - Copy: `aboutPage.path` in EN and FR (FR drafts).
+- **Where:** `src/pages/about/{model,lib,ui/my-path,ui/AboutPage.tsx}`, `messages/{en,fr}.json`, `steiger.config.ts`; docs `SITEMAP.md` §1, §2, §6
+- **Verified:** `typecheck`, `lint`, `lint:css`, `lint:fsd`, `format:check`, `build` pass; `test` 17/17. In the production build (Playwright) at 1440, 768 and 375 (EN) and 1440 (FR): screenshots compared with the About design; "My path ↓" scrolls to the section (16px from the top); Enter on the Ireland note opens its file with focus on Close; Next → Canada, then focus on the Prev button (Ireland); Esc returns focus to the note; "Tav. V · Studio client sites" opens `/en/projects#tav-v` on that project and the dialog is gone; axe (WCAG 2.2 AA) has no violations on the page and with the dialog open; no horizontal scroll.
+- **Follow-ups:**
+  - Design values kept to tokens: the note paper is `--white` (the design: `#FBF7EE`), the pin's highlight `--sanguine-wash` (`#E9B8A8`), the hover shadow stays `--float` (the design grows it to 6px), the pin has no soft drop shadow; the dialog is the kit's 620px (the design: 720).
+  - FR: "Aussi en {country}" reads wrong for Canada ("au Canada"); part of the FR review.
+  - The distances on the moves (2 910 / 5 250 km) are decor constants in `PathMap.tsx`.
+
+### 2026-11-26 — M6 stage 1: /about and the biography (Fol. 03); page-intro widget
+- **Status:** [done]
+- **What:**
+  - **Route** `app/[locale]/about` → `src/pages/about` (`AboutPage`, `generateMetadata`: "About — Dmytro Bondar"); the header's About link and Home's "About me" no longer 404.
+  - **`widgets/page-intro`:** the first section of an inner page (40px sheet grid, folio row with the kit Breadcrumb, h1 at 128 / 96 / 64px, text column 1–7, aside 9–12; one column on tablets), moved out of the Projects intro now that two pages use it (FSD: a block used by two pages is a widget). Projects' `Intro` renders it with its text and the legend; no visual change.
+  - **Bio** `pages/about/ui/bio`: Dimension with the name and role; lead and two paragraphs; `components/facts` (a `dl`, 2 × 2, one column on phones; the first row in the display face, Core stack from `siteConfig.stack.main`); the availability badge, "My path ↓" (`#path`, Primary), "CV · PDF ↓" (Mono, downloads); Italian marginalia; `components/portrait` ("Fig. 1", crop marks, a 4:5 kit AspectRatio with the float shadow, caption; 420px at most on tablets).
+  - Copy: `aboutPage.{meta,intro}` in EN and FR (FR drafts).
+- **Where:** `app/[locale]/about/page.tsx`, `src/pages/about/`, `src/widgets/page-intro/`, `src/pages/projects/ui/intro/`, `messages/{en,fr}.json`; docs `PROJECT_OVERVIEW.md` §2, §4.2; `SITEMAP.md` §1, §2, §4, §6
+- **Verified:** `typecheck`, `lint`, `lint:css`, `lint:fsd`, `format:check`, `build` pass (`/en/about`, `/fr/about` prerendered). In the production build: screenshots at 1440, 768 and 375 (EN) and 1440 (FR) compared with the About design; the Projects intro at 1440 and 375 is unchanged; axe (WCAG 2.2 AA) has no violations on either page; no horizontal scroll; the header marks About as the current page.
+- **Follow-ups:**
+  - TODO(content): the portrait (the frame shows the hatched placeholder, hidden from screen readers).
+  - `useTranslations('aboutPage.intro.photo')` does not type-check although the keys exist (next-intl's namespace type); the portrait reads `photo.*` through `aboutPage.intro`.
+  - `#path` lands nowhere until stage 2.
+
+### 2026-11-26 — M4 stage 4: Home cards open the project's notebook page
+- **Status:** [done]
+- **What:**
+  - **Anchors** in `entities/project/lib/anchor.ts`: `projectAnchor(tav)` → "tav-ii", `projectHref(tav)` → "/projects#tav-ii", `parseProjectAnchor(hash)` → the tavola number or null.
+  - **Home:** `ProjectCard` links to `projectHref(tav)` instead of `/work/<slug>` (no more 404s).
+  - **Projects:** empty anchors `#tav-i` … `#tav-vii` just above the book (`scroll-margin-top: 16px`), so the browser scrolls to the notebook; `useProjectHash` (`pages/projects/lib`) opens the spread / slider on that project without animation and focuses its heading, on load (a frame later, after Next.js settles a client navigation's focus) and on every hash change. An unknown hash changes nothing.
+- **Where:** `src/entities/project/{lib/anchor.ts,index.ts,ui/project-card/ProjectCard.tsx}`, `src/pages/projects/lib/useProjectHash.ts`, `src/pages/projects/ui/notebook/{Notebook.tsx,Notebook.module.css,components/notebook-spread,components/notebook-slider}`; docs `SITEMAP.md` §4, §5; `PROJECT_OVERVIEW.md` §4.2
+- **Verified:** `typecheck`, `lint`, `lint:fsd`, `format:check`, `build` pass; `test:stories` 152/152. In the production build (Playwright): at 1440×900 (EN) and 375×812 (FR) a Home card opens `/{locale}/projects#tav-ii` (client navigation) on Project II with its h3 focused and the whole book in view (top 16px below the window's edge); a direct load of `#tav-iii` and a later change to `#tav-v` open those projects; `#nope` changes nothing.
+- **Follow-ups:** real URLs and drawings for Tav. IV–VII come later (author, 2026-11-26).
 
 ### 2026-11-26 — M4 stage 3: the notebook on tablets and phones; overlay fixes in the kit
 - **Status:** [done]
@@ -618,6 +690,11 @@ _Decisions made during development that are not, or not yet, in the spec docs. T
 ```
 
 <!-- entries below, newest first -->
+
+### 2026-11-27 — About follows the kit where the design differs
+- **Context:** a DESIGN.md audit of the About page found design values outside the kit: two Primaries on a screen, the float shadow on static surfaces, type sizes and spacings off the kit's scale, badges used as links, rows built from `cx-item` classes by hand.
+- **Decision (author):** follow the kit. One Primary per screen ("My path ↓" removed); static surfaces are flat (shadows only on floating layers and link hover); copy uses the kit's type classes (decor keeps its drawn sizes); spacing on the 4-step scale; the badge links become `Item` links; `Item` gains a columns layout and static rows instead of hand-built rows.
+- **Affects:** `DESIGN.md` §6 (Item), §12; `SITEMAP.md` §6.
 
 ### 2026-11-26 — Frame 1440px, notebook within 90% of the window
 - **Context:** on the author's screen the first section did not fit the window's height, and the 800px notebook hid its Prev / Next.

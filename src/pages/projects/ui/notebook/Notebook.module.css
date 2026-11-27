@@ -56,6 +56,12 @@
   padding: 0 32px 56px;
 }
 
+/* The projects' anchors, just above the book: 16px of the sheet show above it when scrolled to */
+.anchor {
+  display: block;
+  scroll-margin-top: 16px;
+}
+
 /* One layout at a time: the spread on desktops, the slider on tablets and phones */
 .forSlider {
   display: none;

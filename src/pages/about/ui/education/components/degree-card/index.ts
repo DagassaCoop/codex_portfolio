@@ -1,0 +1,1 @@
+export { DegreeCard } from './DegreeCard';

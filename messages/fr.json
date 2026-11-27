@@ -264,6 +264,152 @@
       }
     }
   },
+  "aboutPage": {
+    "meta": {
+      "title": "À propos — Dmytro Bondar"
+    },
+    "intro": {
+      "folio": "Fol. 03",
+      "sheet": "Auctor · À propos de l’auteur",
+      "breadcrumb": {
+        "label": "Fil d’Ariane",
+        "root": "Codex",
+        "current": "Fol. 03 · À propos"
+      },
+      "title": "À propos",
+      "dimension": "{name} · Frontend / Fullstack",
+      "lead": "Je suis Dmytro — développeur frontend et fullstack, je construis les parties d’un produit sur lesquelles les autres construisent.",
+      "body": [
+        "J’ai étudié l’informatique à Kharkiv et commencé dans un studio de design, en livrant des sites React pour des clients. À Dublin, j’ai travaillé sur un logiciel de laboratoire : j’ai migré le produit d’AngularJS vers Vue et TypeScript, et formé l’équipe à TypeScript en chemin.",
+        "Depuis 2025, je vis à Toronto. Aujourd’hui, je travaille sur une plateforme iGaming multimarque — un monorepo avec une logique métier partagée, un UI Kit et un gabarit à partir duquel chaque marque est construite. Je tiens à une architecture claire, à des interfaces où chaque état est conçu, et à un code que le prochain développeur peut lire."
+      ],
+      "facts": {
+        "label": "En bref",
+        "based": {
+          "label": "Basé à",
+          "value": "Toronto, ON · Canada"
+        },
+        "experience": {
+          "label": "Expérience",
+          "value": "4+ ans · 3 pays"
+        },
+        "stack": {
+          "label": "Stack principale"
+        },
+        "education": {
+          "label": "Formation",
+          "value": "Licence en informatique, NTU «KhPI»"
+        }
+      },
+      "available": "Disponible",
+      "unavailable": "Non disponible",
+      "cv": "CV · PDF",
+      "photo": {
+        "fig": "Fig. 1",
+        "caption": "{name}, Toronto"
+      }
+    },
+    "path": {
+      "folio": "Fol. 03.1",
+      "title": "Mon parcours",
+      "sheet": "Iter · {first} — {last}",
+      "route": "Plate carrée · {route}",
+      "mapLabel": "Carte de mon parcours : {route}",
+      "legend": {
+        "country": "Pays où j’ai travaillé",
+        "move": "Déménagement, avec l’année",
+        "coast": "Littoral",
+        "border": "Frontière d’un pays où j’ai travaillé",
+        "summary": "{count} pays · {first} — {last}"
+      },
+      "stackNote": "Le plus récent en haut · ouvrez une note pour le dossier",
+      "countries": {
+        "UA": "Ukraine",
+        "IE": "Irlande",
+        "CA": "Canada"
+      },
+      "cities": {
+        "kharkiv": {
+          "name": "Kharkiv",
+          "span": "Études et premier travail commercial",
+          "summary": "Là où tout a commencé : un diplôme d’informatique, un stage de recherche et mes premiers projets React commerciaux dans un studio de design."
+        },
+        "dublin": {
+          "name": "Dublin",
+          "span": "{length}",
+          "summary": "Un logiciel de laboratoire pour une entreprise de technologie pharmaceutique : une migration de framework, une fonctionnalité de bout en bout, et TypeScript pour toute l’équipe."
+        },
+        "toronto": {
+          "name": "Toronto",
+          "span": "{roles}",
+          "summary": "D’abord le client d’une plateforme sportive à Mississauga, puis une plateforme iGaming multimarque : cinq marques sur une seule base de code."
+        }
+      },
+      "note": {
+        "loc": "Loc. {num}",
+        "open": "Ouvrir le dossier",
+        "roles": "{count, plural, one {# poste} other {# postes}}",
+        "now": "auj."
+      },
+      "file": {
+        "label": "Loc. {num} · {city} · {coords}",
+        "close": "Fermer le dossier",
+        "also": "Aussi en {country}",
+        "tavole": "Tavole d’ici",
+        "others": "Autres pays",
+        "start": "Début",
+        "now": "Aujourd’hui",
+        "allProjects": "Tous les projets"
+      }
+    },
+    "toolbox": {
+      "folio": "Fol. 03.2",
+      "title": "Boîte à outils",
+      "sheet": "Instrumenta · {count} outils",
+      "drawers": "Par type · {count} tiroirs",
+      "note": "En production et dans mes propres projets",
+      "kinds": {
+        "languages": "Langages",
+        "frameworks": "Frameworks",
+        "ui": "UI | Styles",
+        "api": "API | Données",
+        "testing": "Tests",
+        "devops": "DevOps | Outils",
+        "ai": "IA"
+      }
+    },
+    "education": {
+      "folio": "Fol. 03.3",
+      "title": "Formation",
+      "sheet": "Studium · diplôme et certificats",
+      "degree": {
+        "label": "Diplôme",
+        "kind": "Licence (Bachelor of Science)",
+        "field": "Informatique",
+        "school": "Université technique nationale «Institut polytechnique de Kharkiv»",
+        "years": "Années",
+        "length": "Durée",
+        "place": "Lieu",
+        "placeValue": "Kharkiv, UA"
+      },
+      "certificates": {
+        "label": "Certificats",
+        "verify": "Vérifier",
+        "verifyLabel": "Vérifier le certificat {num} : {name}",
+        "meta": "{issuer} · {year}",
+        "file": {
+          "label": "Cert. {num}",
+          "close": "Fermer le certificat",
+          "image": "Certificat : {name}, {issuer}, {year}",
+          "caption": "{name} — {issuer}",
+          "others": "Autres certificats",
+          "prev": "Préc.",
+          "next": "Suiv.",
+          "online": "Vérifier en ligne"
+        }
+      }
+    }
+  },
   "layout": {
     "skipToContent": "Aller au contenu",
     "newTab": "{label} (s’ouvre dans un nouvel onglet)",

@@ -1,0 +1,30 @@
+/* The certificate dialog (About page design, Education) */
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+.scan {
+  padding: 12px;
+  border: 1px solid var(--ink);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+.image {
+  border: 1px solid var(--line);
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* The kit's foot (actions on the right); it wraps on phones */
+.foot {
+  flex-wrap: wrap;
+}

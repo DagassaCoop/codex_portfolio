@@ -1,0 +1,154 @@
+/*
+ * A note pinned to My Path (About page design): paper, ink outline, flat at rest. It reacts as the
+ * kit's link card (DESIGN.md §2, §6): hover lifts it 3px with the hard shadow, press sets it down
+ * on --sunk; it hangs askew from its pin and straightens on hover and focus.
+ */
+
+.note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 16px 12px;
+  border: 1px solid var(--ink);
+  border-radius: var(--r-sm);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform var(--t) var(--ease),
+    box-shadow var(--t) var(--ease),
+    background-color var(--t);
+}
+
+.note:hover {
+  box-shadow: 5px 5px 0 0 var(--ink);
+}
+
+.note:active {
+  background: var(--sunk);
+  box-shadow: 1px 1px 0 0 var(--ink);
+}
+
+/* Not in the kit's shared focus list: the same construction line */
+.note:focus-visible {
+  outline: 2px dashed var(--sanguine);
+  outline-offset: 3px;
+}
+
+/* A sanguine drawing pin with a highlight */
+.pin {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--sanguine);
+}
+
+.pin::after {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--sanguine-wash);
+  content: '';
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+/* A narrow note (three in a row on tablets) wraps the years under the number, not inside them */
+.head > * {
+  white-space: nowrap;
+}
+
+.loc {
+  color: var(--sanguine);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.note:hover .foot,
+.note:focus-visible .foot {
+  color: var(--sanguine);
+}
+
+/* ---------- Pinned askew at its point, hung from the pin (translate −50%) ---------- */
+
+.left {
+  --tilt: -2deg;
+}
+
+.right {
+  --tilt: 1.6deg;
+}
+
+.slight {
+  --tilt: -1.2deg;
+}
+
+.onMap,
+.onPanel {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  z-index: 2;
+  transform-origin: 50% 0;
+  transform: translate(-50%, 0) rotate(var(--tilt));
+}
+
+/* Hover: lifted 3px up and left, straight; focus: straight; press: set down, straight */
+.onMap:hover,
+.onPanel:hover {
+  transform: translate(calc(-50% - 3px), -3px) rotate(0deg);
+}
+
+.onMap:focus-visible,
+.onPanel:focus-visible,
+.onMap:active,
+.onPanel:active {
+  transform: translate(-50%, 0) rotate(0deg);
+}
+
+/* On the world map (desktops) */
+.onMap {
+  width: clamp(184px, 18.5%, 236px);
+}
+
+/* On a country's panel (tablets and phones) */
+.onPanel {
+  width: clamp(200px, 38%, 236px);
+}
+
+@media (width <= 600px) {
+  .onPanel {
+    top: var(--phone-y);
+    left: var(--phone-x);
+    width: clamp(184px, 62%, 260px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note {
+    transition: none;
+  }
+}

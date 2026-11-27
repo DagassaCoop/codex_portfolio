@@ -9,6 +9,7 @@ import { ArrowLeftIcon, ArrowRightIcon } from '@/shared/ui/icons';
 
 import { ContentsPage, type ContentsEntry } from './components/contents-page';
 import styles from './NotebookSpread.module.css';
+import { useProjectHash } from '../../../../lib/useProjectHash';
 import { NotebookPage } from '../notebook-page';
 
 /** One spread: the left page's content (null on the first: the contents), the right page's */
@@ -88,6 +89,14 @@ export function NotebookSpread({ spreads, contents, labels }: NotebookSpreadProp
   };
 
   useEffect(() => () => clearTimeout(fallback.current), []);
+
+  // "#tav-ii" opens the project's spread at once, its heading focused (spread k = Tav. k)
+  useProjectHash((tav) => {
+    clearTimeout(fallback.current);
+    focusTarget.current = 'heading';
+    setTurn(null);
+    setPage(Math.min(tav, last));
+  });
 
   // Once the spread has changed, move focus where the reader expects it
   useEffect(() => {

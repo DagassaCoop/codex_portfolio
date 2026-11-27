@@ -1,0 +1,78 @@
+/* The degree card (About page design, Education) */
+
+.degree {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.title {
+  margin: 0;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+
+/* "BSc" in outline, in the top right corner (decor) */
+.mark {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  color: transparent;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  -webkit-text-stroke: 1.2px var(--line);
+}
+
+.kind {
+  color: var(--sanguine);
+}
+
+.field {
+  max-width: 80%;
+  margin: 0;
+}
+
+.school {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.value {
+  margin: 0;
+}

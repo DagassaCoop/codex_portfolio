@@ -430,6 +430,11 @@ Container: border ink, `--r`, surface. Row (`<a>`): grid `44px 1fr auto`, gap 14
 - `.cx-item-end`: mono 13 right (year) + `<small>` 10px muted + `.cx-item-arrow`.
   Hover sunk + underline title + arrow ↗ sanguine · active sunk-2 + number in ink fill · disabled muted + hatched number. Focus in kit uses `outline-offset:-3px` (inline).
 
+**In the app** (`src/shared/ui/item`, extended 2026-11-27; the default row is unchanged):
+- **Static rows:** an `Item` without `href` (and not disabled) gets `[data-static]` and does not react to hover or press: per §2 only interactive rows do. It may hold its own action in `end` (a Mono button: About, certificates). Before this, a static row took the link's hover (the Projects legend).
+- **`layout="columns"`** (`.cx-item--columns`): number · title in its own 170px column · the badges (`meta`) beside it · end; grid `44px 170px 1fr auto`, `meta` without its top margin; on phones (≤ 600px) the badges go under the title. Used for the About Toolbox drawers.
+- **`titleAs`:** the title may be an `h3` / `h4` (Toolbox drawers); `.cx-item-title` resets its margin.
+
 ### Badge — `.cx-badge` (static)
 
 pad 4 7, `--r-sm`, mono 500 11px +0.06em UPPER, lh 1.2.
@@ -648,7 +653,7 @@ Import components from their folder: `import { Button } from '@/shared/ui/button
 | `.cx-badge-list`, `.cx-badge-more` | `badge-list/` — `BadgeList` (client: measures the row) | markup | done (not on the sheets, 2026-11-23) |
 | `.cx-chip` | `chip/` — `Chip` | Base UI Toggle | done |
 | `.cx-card` | `card/` — `Card` (`layout`, `link`), `CardMedia` (`tag`, `caption`), `CardBody`, `CardTitle` (`href` for `link="title"`), `CardFoot`, `CardArrow`; `CARD_ROW_QUERY` | markup + i18n `Link` | done |
-| `.cx-items`, `.cx-item` | `item/` — `ItemList`, `Item` | markup + i18n `Link` | done |
+| `.cx-items`, `.cx-item` | `item/` — `ItemList`, `Item` (`layout` `stack` / `columns`, `titleAs`, static rows with `[data-static]`) | markup + i18n `Link` | done |
 | `.cx-ratio` | `aspect-ratio/` — `AspectRatio` | markup | done |
 | `.cx-skel` | `skeleton/` — `Skeleton` | markup | done |
 | `.cx-navbar`, `.cx-nav-link` | `nav-link/` — `NavBar`, `NavLink` (client: reads the URL) | i18n `Link` | done |
