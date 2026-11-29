@@ -3,21 +3,13 @@
  * padding).
  */
 
-/* A line above; the sheet's 40px drawing grid behind (decor), sepia at 16% */
+/* A line above; the sheet's 40px drawing grid behind (decor), --grid-line */
 .section {
   position: relative;
   border-top: 1px solid var(--ink);
   background-image:
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--sepia) 16%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--sepia) 16%, transparent) 1px,
-      transparent 1px
-    );
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
@@ -28,7 +20,7 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 12px 24px;
   align-items: end;
-  padding: 40px 32px 28px;
+  padding: 40px 32px 24px;
 }
 
 .folio {
@@ -49,7 +41,6 @@
 .marginalia {
   grid-column: 10 / span 3;
   justify-self: end;
-  font-size: 16px;
 }
 
 .body {
@@ -81,7 +72,7 @@
   /* The head lines up with the slider: at most 720px, centred */
   .head {
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+    gap: 12px;
     max-width: 720px;
     margin-inline: auto;
     padding-inline: 24px;
@@ -97,13 +88,8 @@
     justify-self: start;
   }
 
-  .title {
-    font-size: clamp(26px, 6vw, 32px);
-  }
-
   .body {
     padding-inline: 24px;
-    padding-bottom: 48px;
   }
 }
 

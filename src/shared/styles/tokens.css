@@ -22,6 +22,12 @@
   --line: #d3c5a8; /* dividers inside components */
   --sepia: #8a6a45; /* decor only: grid, "+", mirror writing */
 
+  /* The sheet's 40px drawing grid: sepia at 16%, the app's value (the kit's .cx-stage draws 22%) */
+  --grid-line: rgba(138, 106, 69, 0.16);
+
+  /* Ruled paper: lines that text sits on (the notebook's pages), sepia at 13% */
+  --rule-line: rgba(138, 106, 69, 0.13);
+
   /* ---------- Accent: sanguine (§1.3) ---------- */
   --sanguine: #a3402a;
   --sanguine-hover: #8b3422;
@@ -68,4 +74,9 @@
   --t-btn: 220ms;
   --t-press: 90ms;
   --ease-btn: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  /* Notebook (Projects page design, added 2026-11-29): a leaf turning about the spine, a page sliding */
+  --t-turn: 820ms;
+  --ease-turn: cubic-bezier(0.45, 0.05, 0.25, 1);
+  --t-slide: 360ms;
 }

@@ -1,6 +1,6 @@
 /*
- * The intro's legend (Projects page design): its head, the directions as a kit Item list with the
- * menu's hard shadow (--float), then the status badges.
+ * The intro's legend (Projects page design): its head, the directions as a flat kit Item list (a
+ * static surface: no shadow, DESIGN.md §1.5, §2), then the status badges.
  */
 
 .legend {
@@ -17,10 +17,6 @@
   gap: 12px;
 }
 
-.list {
-  box-shadow: var(--float);
-}
-
 .statuses {
   display: flex;
   flex-wrap: wrap;
@@ -31,12 +27,11 @@
 }
 
 .statuses > div {
-  gap: 6px;
+  gap: 8px;
 }
 
 .statusText {
   margin: 0;
-  font-size: 13px;
 }
 
 /* The count's meaning for screen readers ("1 project"); the badge shows "01" */

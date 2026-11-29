@@ -15,7 +15,8 @@ type TitlePageProps = {
 
 /**
  * The notebook's title page, right of the contents (Projects page design, Fol. 02.1): the label,
- * a compass drawing, "Projects I — VII", the subtitle, a line of text and the author's signature.
+ * a compass drawing, "Projects I — VII", a line of text and the author's signature. No marginalia
+ * here: the section head's is the spread's only one (DESIGN.md §1.7, two at most per screen).
  */
 export function TitlePage({ first, last, headingId }: TitlePageProps) {
   const t = useTranslations('projectsPage.notebook.titlePage');
@@ -40,7 +41,6 @@ export function TitlePage({ first, last, headingId }: TitlePageProps) {
           <span className={styles.line}>{t('title')}</span>
           <span className={styles.line}>{t('range', { first, last })}</span>
         </h3>
-        <span className={clsx('cx-marg', styles.subtitle)}>{t('subtitle')}</span>
         <p className={clsx('cx-small', styles.text)}>{t('text')}</p>
       </div>
       <span className={clsx('cx-cap', styles.signature)}>

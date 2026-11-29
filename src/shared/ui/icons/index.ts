@@ -22,6 +22,8 @@ export { GlobeIcon } from './GlobeIcon';
 export { LayoutGridIcon } from './LayoutGridIcon';
 export { LinkedinIcon } from './LinkedinIcon';
 export { ListIcon } from './ListIcon';
+export { LockIcon } from './LockIcon';
 export { MailIcon } from './MailIcon';
 export { MenuIcon } from './MenuIcon';
+export { PencilIcon } from './PencilIcon';
 export { XIcon } from './XIcon';

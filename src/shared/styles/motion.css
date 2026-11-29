@@ -19,6 +19,8 @@
     .cx-switch,
     .cx-card,
     .cx-item,
+    .cx-toc-item,
+    .cx-toc-end svg,
     .cx-switch::after {
       transition: none;
     }

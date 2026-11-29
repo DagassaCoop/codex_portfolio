@@ -1,0 +1,128 @@
+/*
+ * Contents — a contents page's rows, ol.cx-toc / .cx-toc-item (DESIGN.md §6; not on the kit
+ * sheets, added 2026-11-29 from the Projects notebook).
+ *
+ * Grid: number · title + dotted leader · end. The rows are subgrids of the list, so their columns
+ * line up whatever the number's length ("Project VII" or "VII").
+ * A flat element (DESIGN.md §2): hover --sunk, press --sunk-2, no lift. Focus: the construction
+ * line drawn inside (a page clips what is outside).
+ */
+
+@layer components {
+  .cx-toc {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    gap: 4px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cx-toc > li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .cx-toc-item {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--r-sm);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--body);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--t);
+  }
+
+  .cx-toc-item:focus-visible {
+    outline-offset: -3px;
+  }
+
+  /* The number: the kit label in sanguine */
+  .cx-toc-num {
+    color: var(--sanguine);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .cx-toc-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  /* The title: the kit h4, on one line */
+  .cx-toc-title {
+    overflow: hidden;
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* The leader, 1px dotted --line-strong (DESIGN.md §1.8), on the title's baseline */
+  .cx-toc-leader {
+    flex: 1;
+    min-width: 16px;
+    border-bottom: 1px dotted var(--line-strong);
+    transform: translateY(5px);
+  }
+
+  /* The end: a folio as the kit caption, or a 16px icon in ink-2 */
+  .cx-toc-end {
+    display: inline-flex;
+    align-items: center;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .cx-toc-end svg {
+    width: 16px;
+    height: 16px;
+    color: var(--ink-2);
+    transition:
+      transform var(--t) var(--ease),
+      color var(--t);
+  }
+
+  /* ---------- Hover / active (never when disabled) ---------- */
+
+  .cx-toc-item:not(:disabled):hover {
+    background: var(--sunk);
+  }
+
+  .cx-toc-item:not(:disabled):hover .cx-toc-end svg {
+    color: var(--sanguine);
+    transform: translateX(3px);
+  }
+
+  .cx-toc-item:not(:disabled):active {
+    background: var(--sunk-2);
+  }
+
+  .cx-toc-item:disabled {
+    color: var(--muted);
+    cursor: not-allowed;
+  }
+
+  .cx-toc-item:disabled .cx-toc-num {
+    color: var(--line-strong);
+  }
+}

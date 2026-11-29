@@ -36,7 +36,7 @@ export function Legend() {
         </span>
       </div>
 
-      <ItemList className={styles.list}>
+      <ItemList>
         {DIRECTIONS.map(({ direction, letter }) => {
           const count = projects.filter((project) => project.direction === direction).length;
           return (
@@ -62,7 +62,7 @@ export function Legend() {
             <dt>
               <Badge tone="warning">{t(`status.${status}.badge`)}</Badge>
             </dt>
-            <dd className={clsx('cx-small', styles.statusText)}>{t(`status.${status}.text`)}</dd>
+            <dd className={clsx('cx-note', styles.statusText)}>{t(`status.${status}.text`)}</dd>
           </div>
         ))}
       </dl>

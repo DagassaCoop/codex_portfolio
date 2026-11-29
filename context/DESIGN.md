@@ -50,6 +50,8 @@
 | `--line-strong` | `#8A7558` | input borders (3.6:1)                      |
 | `--line`        | `#D3C5A8` | dividers inside components                 |
 | `--sepia`       | `#8A6A45` | **decor only** (grid, "+", mirror writing) |
+| `--grid-line`   | `rgba(138,106,69,.16)` | **decor only**: the sheet's 40px drawing grid, sepia at 16%. **In the app** (added 2026-11-29) the main value for every sheet grid (Home hero, page intros, About Toolbox and My Path panels, Projects notebook, project previews). The kit's `.cx-stage` draws 22% (§8); the app keeps the lighter grid of the page designs |
+| `--rule-line`   | `rgba(138,106,69,.13)` | **decor only**: ruled paper, lines that text sits on (the notebook's pages, every 32px). Use it wherever lines run under text. Added 2026-11-29 |
 
 ### 1.3 Color — accent (sanguine)
 
@@ -87,6 +89,10 @@ Error is darker and cooler than sanguine and **always** comes with an icon and t
 --t-btn: 220ms;
 --t-press: 90ms;
 --ease-btn: cubic-bezier(0.25, 0.8, 0.25, 1);
+/* In the app (added 2026-11-29, Projects page design): the notebook's motion */
+--t-turn: 820ms; /* a leaf turning about the spine (desktop spread) */
+--ease-turn: cubic-bezier(0.45, 0.05, 0.25, 1);
+--t-slide: 360ms; /* a page sliding (tablet / phone notebook), on --ease */
 ```
 
 Other radii in the kit: `0` (sheet frame, stamp), pill (`13px` switch, `18px` chip), `2px` (card tag, progress, skeleton, crumb link), `12px 12px 0 0` (drawer only), `50%` (radio, round avatar, dots).
@@ -140,7 +146,7 @@ The kit maps shadcn **Typography** onto these classes.
 ### 1.8 Space, borders, grid
 
 - **Space scale (step 4):** `4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 (sections) · 96 (folio)`.
-- **Borders:** 1px `--line` inside cards · 1px `--line-strong` inputs · 1px `--ink` component outlines · **2px `--ink`** header, stamp, tables (`th`), accordion top, sheet/drawer edges · 1px dashed `--sanguine` construction lines.
+- **Borders:** 1px `--line` inside cards · 1px `--line-strong` inputs · 1px `--ink` component outlines · **2px `--ink`** header, stamp, tables (`th`), accordion top, sheet/drawer edges · 1px dashed `--sanguine` construction lines · **1px dotted `--line-strong`** leader lines of a contents row, from the title to its folio or arrow (decor, `aria-hidden`; added 2026-11-29 from the Projects notebook).
 - **Grid:** 12 columns **without gutter** (grid lines = column borders). Max width 1440. Page margins 32 (desktop) / 20 (mobile). Social rail 72. "+" marks on key intersections in `--sepia`, mono font, decorative.
 - **Icons:** Lucide, stroke 1.6, 24 grid. In the kit, chevrons (Select, Nav, Dropdown) and check marks use `stroke-width="2"`.
 - **In the app:** the page frame, breakpoints and section padding follow the Home page design, see §1.9. Its frame is 1680px wide on the design; the app narrows it to 1440px (PROGRESS.md Decisions, 2026-11-26) and its outer and section margins differ from the 32 / 20 above.
@@ -198,6 +204,7 @@ The design also has a rule at 1180px for an element that is not drawn (`.h-tlabe
 - Buttons (Button, Toggle, Chip, Pagination, Switch, `.cx-ibtn`): enter/exit a state in `220ms cubic-bezier(.25,.8,.25,1)`; press is fast, `90ms`; release is smooth again.
 - Everything else: `120ms cubic-bezier(.2,.7,.2,1)`. Menu items: `80ms` background.
 - Lines "drawing themselves" (stroke-dashoffset): 600ms.
+- **In the app (added 2026-11-29, Projects notebook):** a leaf turning `var(--t-turn) var(--ease-turn)` (820ms); a page sliding `var(--t-slide) var(--ease)` (360ms). Both are skipped with reduced motion (the page changes at once).
 - Overlays appear in 160ms: 8px shift + fade (dialog "sheet laid down": −8px → 0). **In the app:** implemented for the menu surface (Select listbox, dropdown), the tooltip, the toast, the dialog (−8px → 0), the sheet (8px from its edge) and the scrim (fade), each with a reduced-motion override.
 - Tooltip delay 300ms. Toast lifetime 4s.
 - Spinner 1.4s/turn; skeleton hatch moves 1.6s; pulse dot 1.8s.
@@ -480,7 +487,7 @@ border ink, sunk + xhatch, label `<span>` bottom-left mono 10. Ratios in kit: 16
 
 `.cx-table-wrap` (border ink, `--r`) > `table.cx-table` (14px, surface).
 `th`: pad 10 14, bg sunk, **bottom 2px ink**, mono 600 10px +0.14em UPPER ink-2. `td`: pad 12 14, bottom 1px line. `.num` right + mono. Row hover sunk; `.is-selected` sanguine-wash. `caption`: bottom, EB Garamond italic 15 ink-2 (e.g. "Tav. I — specifica tecnica").
-**In the app** (`src/shared/ui/table`, added 2026-11-23 for Experience, pulled from M1's later pass): `Table` (`caption`, the ink frame), `TableHead`, `TableBody`, `TableRow` (`selected` → `[data-selected]`, the class-only `.is-selected`), `TableHeader` (`numeric`, `scope="col"` by default), `TableCell` (`numeric`). The caption's padding `10 0 10 14`, inline on the sheet, is in table.css.
+**In the app** (`src/shared/ui/table`, added 2026-11-23 for Experience, pulled from M1's later pass): `Table` (`caption`, the ink frame), `TableHead`, `TableBody`, `TableRow` (`selected` → `[data-selected]`, the class-only `.is-selected`), `TableHeader` (`numeric`, `scope="col"` by default), `TableCell` (`numeric`). The caption's padding `10 0 10 14`, inline on the sheet, is in table.css. Used by Experience (Home) and the project stack in the Projects notebook (2026-11-29: a row per group, its caption and a `BadgeList`).
 
 ### Code Block — `.cx-code`
 
@@ -508,6 +515,17 @@ Syntax tokens: `.tk-k` keyword sanguine · `.tk-s` string verdigris · `.tk-c` c
 ### Empty (optional) — `.cx-empty`
 
 Centered column, gap 12, pad 40 24, **1px dashed line-strong**, `--r`, bg paper. Icon: 56px compass SVG (dashed sanguine circle + cross, ink center dot). Then `.cx-h4` title, `.cx-small` text, Secondary `sm` button. Use: "Tav. VI — in lavorazione", 404.
+
+**In the app** (`src/shared/ui/empty`, added 2026-11-29): `Empty` (`layout`, `icon`, `title`, `titleAs`, `action`). `layout="block"` (default) is the kit's state, with the compass drawn by the component. `layout="inline"` → `.cx-empty--inline` (not on the kit sheets): a note in a row of buttons, as tall as they are — `size` `md` 44px / `sm` 36px (`.cx-empty--sm`), pad 0 12, gap 8, the same dashed frame on paper, an optional 16px icon in `--muted` and the text as `.cx-cap`. Static, never interactive. Use: the Projects notebook's "Internal product · no public link" (lock icon) and "Not built yet" (pencil icon).
+
+### Contents — `ol.cx-toc` / `.cx-toc-item` (not on the kit sheets; added 2026-11-29)
+
+A contents page's rows (Projects notebook: the spread's contents and the slider's). The list is a grid `max-content | 1fr | max-content`, gap `4 12`; each row is a subgrid, so the numbers, titles and ends line up whatever the number's length.
+
+- `.cx-toc-item` (`<button>`): min-h **44**, pad 0 8, `--r-sm`, transparent. Parts: `.cx-toc-num` (the `.cx-label` look in sanguine: "Project II" or "II") · `.cx-toc-title` (the `.cx-h4` look, one line with an ellipsis) + `.cx-toc-leader` (1px dotted `--line-strong`, §1.8, `aria-hidden`) · `.cx-toc-end` (`aria-hidden`: a folio as `.cx-cap`, or a 16px icon in `--ink-2`).
+- A flat element (§2): hover `--sunk` and the end icon turns sanguine and moves 3px right; active `--sunk-2`; focus = the construction line drawn inside (`outline-offset: -3px`); disabled `--muted` text, number `--line-strong`, no hover. Motion `--t` / `--ease`, off with reduced motion.
+- Not the Menu: the contents are a page that stays open, its rows plain buttons (Tab order), not `role="menu"`. Before 2026-11-29 the notebook built them from `.cx-menu-item` classes.
+- **In the app:** `src/shared/ui/contents` — `Contents` (`ol`), `ContentsItem` (`num`, `title`, `end`, button props; the name is "number title").
 
 ### Skeleton — `.cx-skel`
 
@@ -594,7 +612,8 @@ w380, flex gap 14, pad `12 12 12 16`, surface, border ink, `--r`, `--float`. Pos
 - `hr.cx-sep` (1px line) · `--ink` · `--strong` (2px ink) · `--v` (vertical, 1px line).
 - `.cx-marker` (`role="separator"`): labeled divider — ink lines both sides, mono 11 +0.16em UPPER ink-2, `<b>` in sanguine: `Fol. 03 · About`.
 - `.cx-dim` (`aria-hidden`): dimension line with end ticks, mono 10 muted, real values (`1280 PX`).
-- `.cx-stage`: overlay demo surface = paper with a 40px grid in `rgba(138,106,69,.22)`. Usable as the "sheet grid" background behind overlays.
+- `.cx-stage`: overlay demo surface = paper with a 40px grid in `rgba(138,106,69,.22)`. Usable as the "sheet grid" background behind overlays. **In the app** the sheet grid is lighter: `--grid-line`, sepia at 16% (§1.2, decided 2026-11-29); ruled paper under text is `--rule-line` (13%).
+- **Book edges (Projects notebook, in the app):** the page edges behind the notebook — two layers offset 5 and 10px down-right (`--paper`, then `--sunk`, 1px ink border, `--r`) on the desktop spread, two 40px strips at the right on the slider. Decor of this element only (`aria-hidden`), the book's thickness, not a shadow: not a depth value to reuse (§0.4). Decided 2026-11-29.
 - Concept motifs (12-col grid with "+", hatching instead of shadows, dimension lines, cursor coordinates, outline name with compass constructions, mirror writing, sanguine annotations with callouts drawn via stroke-dashoffset, drawing stamp in the footer with CTA as last cell, Fol./Tav. numbering): all decor → `aria-hidden`, `pointer-events:none`.
 
 ---
@@ -655,6 +674,8 @@ Import components from their folder: `import { Button } from '@/shared/ui/button
 | `.cx-card` | `card/` — `Card` (`layout`, `link`), `CardMedia` (`tag`, `caption`), `CardBody`, `CardTitle` (`href` for `link="title"`), `CardFoot`, `CardArrow`; `CARD_ROW_QUERY` | markup + i18n `Link` | done |
 | `.cx-items`, `.cx-item` | `item/` — `ItemList`, `Item` (`layout` `stack` / `columns`, `titleAs`, static rows with `[data-static]`) | markup + i18n `Link` | done |
 | `.cx-ratio` | `aspect-ratio/` — `AspectRatio` | markup | done |
+| `.cx-empty` (+ `--inline`, `--sm`) | `empty/` — `Empty` (`layout` `block` / `inline`, `size`) | markup | done (2026-11-29, pulled from the later pass; inline not on the sheets) |
+| `.cx-toc`, `.cx-toc-item` | `contents/` — `Contents`, `ContentsItem` | markup | done (not on the sheets, 2026-11-29) |
 | `.cx-skel` | `skeleton/` — `Skeleton` | markup | done |
 | `.cx-navbar`, `.cx-nav-link` | `nav-link/` — `NavBar`, `NavLink` (client: reads the URL) | i18n `Link` | done |
 | `.cx-tabs`, `.cx-tab`, `.cx-tabpanel` | `tabs/` — `Tabs`, `TabsList`, `Tab`, `TabsPanel` | Base UI Tabs | done |
@@ -670,5 +691,5 @@ Import components from their folder: `import { Button } from '@/shared/ui/button
 | Alert Dialog, `.cx-drawer`, `.cx-hcard`, `.cx-stage` | — | — | later pass |
 | `.cx-table-wrap`, `.cx-table` | `table/` — `Table`, `TableHead`, `TableBody`, `TableRow`, `TableHeader`, `TableCell` | markup | done (2026-11-23, pulled from the later pass) |
 | `.cx-trace` | `trace/` — `Trace` (`layout`), `TraceItem` | markup | done (2026-11-23, pulled from the later pass) |
-| `.cx-acc`, `.cx-code`, `.cx-empty`, `.cx-avatar`, `.cx-carousel` | — | — | later pass |
+| `.cx-acc`, `.cx-code`, `.cx-avatar`, `.cx-carousel` | — | — | later pass |
 | `.cx-slider`, `.cx-progress`, `.cx-resizable`, `.cx-scroll`, `.cx-chart` (optional) | — | — | later pass |

@@ -3,21 +3,13 @@
  * breakpoints and padding).
  */
 
-/* The sheet's 40px drawing grid behind the section (decor), sepia at 16%, as in the hero */
+/* The sheet's 40px drawing grid behind the section (decor), --grid-line, as in the hero */
 .intro {
   position: relative;
   overflow: hidden;
   background-image:
-    linear-gradient(
-      to right,
-      color-mix(in srgb, var(--sepia) 16%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--sepia) 16%, transparent) 1px,
-      transparent 1px
-    );
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-position: 0 17px;
   background-size: 40px 40px;
 }

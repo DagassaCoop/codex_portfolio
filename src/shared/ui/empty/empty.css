@@ -1,0 +1,66 @@
+/*
+ * Empty — .cx-empty (DESIGN.md §6, kit sheet 04 Data display)
+ *
+ * A dashed --line-strong frame on paper: the compass, a .cx-h4 title, .cx-small text and a
+ * Secondary sm button, centred.
+ *
+ * In the app (added 2026-11-29): .cx-empty--inline, a note in a row of buttons, as tall as they
+ * are (44px, .cx-empty--sm 36px): an optional 16px icon and the text as .cx-cap.
+ */
+
+@layer components {
+  .cx-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 40px 24px;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--r);
+    background: var(--paper);
+    text-align: center;
+  }
+
+  /* ---------- The compass (decor) ---------- */
+
+  .cx-empty-compass {
+    fill: none;
+  }
+
+  .cx-empty-compass-circle {
+    stroke: var(--sanguine);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+  }
+
+  .cx-empty-compass-cross {
+    stroke: var(--ink);
+    stroke-width: 1;
+  }
+
+  .cx-empty-compass-dot {
+    fill: var(--ink);
+  }
+
+  /* ---------- Inline: a note among buttons ---------- */
+
+  .cx-empty--inline {
+    display: inline-flex;
+    flex-direction: row;
+    gap: 8px;
+    height: 44px;
+    padding: 0 12px;
+    color: var(--muted);
+    text-align: left;
+  }
+
+  .cx-empty--inline.cx-empty--sm {
+    height: 36px;
+  }
+
+  .cx-empty--inline svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+}

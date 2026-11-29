@@ -51,7 +51,7 @@ type NotebookSliderProps = {
   };
 };
 
-/** The slide, as on the design: 360ms on the kit's easing */
+/** The slide: the same as --t-slide (tokens.css), on the kit's easing; the timers wait for it */
 const SLIDE_MS = 360;
 /** A drag past this share of the page's width turns the page */
 const SWIPE_SHARE = 0.18;
@@ -253,7 +253,7 @@ export function NotebookSlider({ slides, sizer, contents, labels }: NotebookSlid
   const shownPage = neighbour != null && !dragging ? neighbour : page;
   const slideStyle = {
     transform: `translateX(${dx}px)`,
-    transition: animating ? `transform ${SLIDE_MS}ms var(--ease)` : 'none',
+    transition: animating ? 'transform var(--t-slide) var(--ease)' : 'none',
   };
 
   const renderPage = (index: number) => {
@@ -282,7 +282,6 @@ export function NotebookSlider({ slides, sizer, contents, labels }: NotebookSlid
         <div className={styles.detailsRow}>
           <Button
             variant="secondary"
-            size="sm"
             aria-haspopup="dialog"
             aria-label={slide.detailsLabel}
             onClick={() => openDetails(index - 1)}
@@ -324,7 +323,7 @@ export function NotebookSlider({ slides, sizer, contents, labels }: NotebookSlid
             <div className={styles.page}>
               {sizer}
               <div className={styles.detailsRow}>
-                <Button variant="secondary" size="sm" tabIndex={-1}>
+                <Button variant="secondary" tabIndex={-1}>
                   {labels.details}
                 </Button>
               </div>
@@ -375,13 +374,8 @@ export function NotebookSlider({ slides, sizer, contents, labels }: NotebookSlid
           </Button>
         </ButtonGroup>
         <div className={styles.status}>
-          <span className={clsx('cx-label', styles.counter)}>{counter}</span>
-          <Button
-            variant="mono"
-            size="sm"
-            disabled={shownPage === 0}
-            onClick={() => go(0, 'contents')}
-          >
+          <span className="cx-label">{counter}</span>
+          <Button variant="mono" disabled={shownPage === 0} onClick={() => go(0, 'contents')}>
             {labels.contents}
           </Button>
         </div>
@@ -390,7 +384,7 @@ export function NotebookSlider({ slides, sizer, contents, labels }: NotebookSlid
       <Dialog open={modal != null} onOpenChange={(open) => !open && setModal(null)}>
         <DialogPopup width={620}>
           <DialogHeader label={dialog.label} title={dialog.title} closeLabel={labels.close} />
-          <DialogBody className={styles.dialogBody}>{dialog.details}</DialogBody>
+          <DialogBody>{dialog.details}</DialogBody>
           {dialog.links != null && (
             <DialogFooter
               className={styles.dialogFoot}

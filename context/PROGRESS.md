@@ -22,7 +22,7 @@
 _A snapshot. Overwrite it, don't append to it._
 
 - **Phase:** M6 About (on branch `ui/projects`). M4 Projects, M3 Home and M7 stage 1 are done and waiting for review.
-- **Now:** M6 (About) is done and waiting for review, now with the design's added sections: Toolbox (Fol. 03.2), Education (Fol. 03.3, degree and certificates with a dialog) and My Path's tablet / phone panels. M4 Projects is waiting for review too.
+- **Now:** the Projects page is brought in line with DESIGN.md (2026-11-29, as About was), with two new kit components (`Contents`, `Empty` with its inline variant); M4 and M6 are waiting for review. Still open from that audit: the figure frames vs `AspectRatio`, and whether the h3s keep `.cx-h2` / `.cx-display`.
 - **Next:** reviews of M4 and M6; then M8 (command palette) or M9 (404). Waiting on the author: the portrait, the certificates (names, issuers, years, URLs, scans), real project URLs (Tav. I, II, IV, V), drawings (Tav. IV–VII). M7 stage 2 (Resend) waits for the API key and domain. Stages are done one at a time, each reviewed before the next (Decisions, 2026-11-21).
 - **Blocked by:** nothing.
 
@@ -60,6 +60,33 @@ _One entry per meaningful step. Template:_
 ```
 
 <!-- entries below, newest first -->
+
+### 2026-11-29 — Projects audit, part 2: Contents and Empty in the kit; grid, ruling and edges settled
+- **Status:** [done]
+- **What:** the author's answers to the audit's open points:
+  - **Grid back to 16%:** `--grid-line` is sepia at 16% (the page designs' value), now the main value; the kit's `.cx-stage` 22% is not used.
+  - **Ruled paper token** `--rule-line` (sepia at 13%) for lines under text: the notebook's pages on the spread and the slider.
+  - **New kit component `Contents`** (`src/shared/ui/contents`, `ol.cx-toc` / `.cx-toc-item`, stories): a contents row as a button — number · title + dotted leader · end (folio or icon); rows are subgrids of the list so they line up; flat states (hover `--sunk`, press `--sunk-2`), focus drawn inside, 44px. Both contents pages use it instead of `.cx-menu-item` classes (the spread's rows go 48 → 44px). The Menu component was rejected: it is a popup with `role="menu"`.
+  - **`Empty` built** (`src/shared/ui/empty`, stories) with the kit's block state and a new `layout="inline"` (`.cx-empty--inline`, 44 / 36px like the buttons beside it, optional 16px icon, `.cx-cap` text). The notebook's "no public link" note uses it, with new icons `LockIcon` (internal) and `PencilIcon` (not built yet). `ProjectLinkNote` is exported from `entities/project`.
+  - **Marginalia:** the contents' note and the title page's subtitle are removed (copy `projectsPage.notebook.contents.note`, `titlePage.subtitle` in EN and FR); spread 0 keeps only the section head's.
+  - **Book edges** stay: decor of the notebook only, recorded in DESIGN.md §8.
+- **Where:** `src/shared/styles/{tokens,index,focus,motion}.css`, `src/shared/ui/{contents,empty}/`, `src/shared/ui/icons/{LockIcon,PencilIcon}.tsx`, `src/entities/project/index.ts`, `src/pages/projects/ui/notebook/components/{contents-page,slider-contents,title-page,project-links,notebook-page,notebook-slider}`, `messages/{en,fr}.json`; docs `DESIGN.md` §1.2, §6, §8, §12; `SITEMAP.md` §5
+- **Verified:** `typecheck`, `lint`, `lint:css`, `lint:fsd`, `format:check`, `build` pass; `test:stories` 160/160 (new: Contents, Empty). In the production build (Playwright) at 1440 (EN, FR), 768 and 375 (EN, FR): contents rows 44px, named "Project II Life Focus Tree" (the folio is hidden), the inline note 36px beside `sm` buttons; axe (WCAG 2.2 AA) has no violations on spreads 0, III, VII, the slider's contents and the Details dialog.
+- **Follow-ups:** on phones in FR the slider's contents titles are cut with an ellipsis (17px `.cx-h4`); the figure frames vs `AspectRatio`; the h3 classes.
+
+### 2026-11-29 — Projects brought in line with DESIGN.md; notebook motion and grid in the kit
+- **Status:** [done]
+- **What:** the audit of the Projects page against DESIGN.md, then the author's answers applied:
+  - **Kit tokens** (`tokens.css`): `--t-turn` 820ms + `--ease-turn` (the leaf turn) and `--t-slide` 360ms (the slider) for the notebook's motion; `--grid-line` = the kit's `.cx-stage` grid (sepia at 22%). Every sheet grid now uses `--grid-line` (was sepia at 16%): Home hero, `page-intro` (Projects and About), About Toolbox and My Path panels, the notebook, `ProjectPreview`.
+  - **No shadow on static surfaces:** the legend's `ItemList` is flat (was `--float`).
+  - **Touch 44px** on tablets / phones: Details and Contents in the slider (were `sm`). The desktop spread keeps the `sm` Contents and links (dense desktop panel, §0.8).
+  - **Kit type (§1.7):** labels at 12px / 500 (counters, contents tags, the slider's numerals, Role / Impact / Challenge: were 11px, some 600); the legend's status text `.cx-note`; contents titles `.cx-h4` (were hand-built 17 / 16px); the numbers `.cx-h2` (were 36px); the project title `.cx-h2` (was 30px), the task `.cx-body` (was 16 / 15.5px) on the page, the card and in the dialog; the slider's titles `.cx-h3` (were clamp 22–28px); the notebook's h2 `.cx-h2` on tablets (was a clamp); the title page `.cx-display` 56px (was 64px); marginalia at 18px (were 16 / 20px). Decor keeps its drawn sizes (outlined numerals, the 128px h1, drawings).
+  - **Spacing (§1.8, §1.9):** the notebook head `40 / 24`, body 56 on tablets too; page padding `32 48 48` (desktop), `32 32 24` + binding (tablet), `16` + binding (phone); controls 24 above; title page gap 16; heads' rule 12 below; gaps 4 / 8 / 12 / 16 / 32 instead of 2 / 6 / 10 / 14 / 18 / 28; the slider contents' head as tall as a card's (48).
+  - **Kit components:** the stack is the kit `Table` (2px ink under the head, surface, `BadgeList` per group; was a hand-built frame); the ↗ in the link buttons and the → in the slider contents are Lucide icons (were glyphs); the preview's placeholder is the kit's `--sunk` + `--xhatch` (was surface + `--hatch`); the Details dialog body keeps the kit's gap 12 (was 16).
+  - **Decor:** the stitches are 12 / 40 on both the spread and the slider (slider was 12 / 36). The dotted leader lines are now a rule in DESIGN.md §1.8. The gutter / binding hatching stays as drawn (author).
+- **Where:** `src/shared/styles/tokens.css`; `src/pages/projects/ui/**`; `src/widgets/page-intro/ui/PageIntro.module.css`; `src/entities/project/ui/project-preview/ProjectPreview.module.css`; grid only: `src/pages/home/ui/hero/Hero.module.css`, `src/pages/about/ui/{toolbox,my-path/components/path-stack}/*.module.css`; docs `DESIGN.md` §1.2, §1.5, §1.8, §2, §6, §8; `SITEMAP.md` §5
+- **Verified:** `typecheck`, `lint`, `lint:css`, `lint:fsd`, `format:check`, `build` pass; `test:stories` 154/154. In the production build (Playwright) at 1440, 768 and 375: spreads 0, II and VII fit their pages (no page scrolls at 1440×900), the contents tags fit 104px in EN and FR, the slider's buttons are all 44px, the contents head and a card head are both 48px, no horizontal scroll; axe (WCAG 2.2 AA) has no violations on spreads 0 and II and in the Details dialog (FR).
+- **Follow-ups:** answered the same day, see the entry above (part 2). Note: the 22% grid set here was taken back to 16% in part 2.
 
 ### 2026-11-27 — About brought in line with DESIGN.md; Item extended
 - **Status:** [done]
@@ -690,6 +717,11 @@ _Decisions made during development that are not, or not yet, in the spec docs. T
 ```
 
 <!-- entries below, newest first -->
+
+### 2026-11-29 — Projects follows the kit; the notebook's motion and the sheet grid join the kit
+- **Context:** a DESIGN.md audit of the Projects page found the same kinds of differences as on About (a shadow on a static list, type and spacing off the kit's scale, a hand-built table, glyph arrows, 36px buttons on phones) plus values the kit did not have: the leaf turn (820ms, its own easing), the slide (360ms), a grid in sepia at 16%, dotted leader lines.
+- **Decision (author):** follow the kit as on About. New kit values instead of local ones: `--t-turn`, `--ease-turn`, `--t-slide`; the sheet grid is the token `--grid-line` at the page designs' 16% (first set to the kit's 22%, taken back the same day: too strong), the main value everywhere; ruled paper under text is `--rule-line` (13%); dotted `--line-strong` leaders become a border rule. New kit components instead of hand-built parts: `Contents` (contents rows; the Menu component was rejected: a popup with `role="menu"`) and `Empty` with an inline variant (the "no public link" note). At most two marginalia per screen: spread 0 drops the contents' note and the title page's subtitle. Kept as drawn: the hatched gutter / binding, the book's page edges (decor of the notebook, not a depth value).
+- **Affects:** `DESIGN.md` §1.2, §1.5, §1.8, §2, §6, §8, §12; `tokens.css`.
 
 ### 2026-11-27 — About follows the kit where the design differs
 - **Context:** a DESIGN.md audit of the About page found design values outside the kit: two Primaries on a screen, the float shadow on static surfaces, type sizes and spacings off the kit's scale, badges used as links, rows built from `cx-item` classes by hand.

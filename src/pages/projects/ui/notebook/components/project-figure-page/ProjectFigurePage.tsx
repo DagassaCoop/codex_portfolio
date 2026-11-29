@@ -40,7 +40,7 @@ export function ProjectFigurePage({ project }: ProjectFigurePageProps) {
             </Badge>
           )}
         </div>
-        <figcaption className={clsx('cx-marg', styles.caption)}>
+        <figcaption className="cx-marg">
           {t('fig', { id, caption: tProjects(`${slug}.fig`) })}
         </figcaption>
       </figure>

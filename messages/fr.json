@@ -205,14 +205,12 @@
       "roledescription": "carnet",
       "contents": {
         "label": "Sommaire",
-        "range": "Projets {first} — {last}",
-        "note": "— tournez la page : chaque projet est une double page."
+        "range": "Projets {first} — {last}"
       },
       "titlePage": {
         "label": "Fol. 02.1 · Carnet",
         "title": "Projets",
         "range": "{first} — {last}",
-        "subtitle": "Un carnet de ce que j’ai construit",
         "text": "Sept projets, un par double page. Tournez la page — ou choisissez-en un dans le sommaire.",
         "signature": "{name} · Frontend / Fullstack"
       },

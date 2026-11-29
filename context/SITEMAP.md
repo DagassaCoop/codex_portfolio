@@ -239,16 +239,16 @@ Desktop: a spread per project with a 3D page turn (`components/notebook-spread`,
 | Folio "Fol. 02.1", sheet label, h2 "Turn the pages", marginalia (decor) | copy | `projectsPage.notebook.{folio,sheet,title,marginalia}` | [done] |
 | Section role "notebook" (screen readers) | copy | `projectsPage.notebook.roledescription` | [done] |
 | Folios "fol. 3v", "fol. 4r" on the pages and in the contents | decor (`aria-hidden`), not translated | `leftFolio` / `rightFolio` in `Notebook.tsx` | [done] |
-| Contents: "Contents", "Projects I — VII", rows "Project II · title · fol. 3v" (buttons), the note (decor) | copy + data | `projectsPage.notebook.contents.*`, `project.tag`; titles `projects.<slug>.title` | [done] |
-| Title page: label, compass drawing (decor), "Projects / I — VII", subtitle, text, signature | copy + data | `projectsPage.notebook.titlePage.*`; range from `projects`, name `siteConfig.author.name` | [done]. ⚠ "Seven projects" is written in words |
+| Contents: "Contents", "Projects I — VII", rows "Project II · title · fol. 3v" (kit `Contents` rows, buttons). No marginal note (removed 2026-11-29: two marginalia per screen at most) | copy + data | `projectsPage.notebook.contents.*`, `project.tag`; titles `projects.<slug>.title` | [done] |
+| Title page: label, compass drawing (decor), "Projects / I — VII", text, signature (the subtitle was removed 2026-11-29: two marginalia per screen at most) | copy + data | `projectsPage.notebook.titlePage.*`; range from `projects`, name `siteConfig.author.name` | [done]. ⚠ "Seven projects" is written in words |
 | Left page: "Project II", "Commercial" / "Personal" | copy + data | `projectsPage.notebook.project.{tag,commercial,personal}`; commercial = has a `company` | [done] |
 | Figure: the drawing, the status badge ("In progress" / "Draft"), caption "Fig. II — a tree from one root" | data + copy | `ProjectPreview` (`src/entities/project`); `status`; `projectsPage.intro.legend.status.*.badge`; `project.fig` + `projects.<slug>.fig` | [done]. Tav. IV–VII hatched (no drawing yet) |
-| Stack: "Stack", "11 technologies", groups and items | copy | `project.{stack,stackCount}`; `projects.<slug>.stack` (array of `{label, items}`, read with `t.raw`; items are mostly tech names, the same in EN and FR) | [done] |
+| Stack: "Stack", "11 technologies", groups and items (the kit `Table`: a row per group, caption and badges) | copy | `project.{stack,stackCount}`; `projects.<slug>.stack` (array of `{label, items}`, read with `t.raw`; items are mostly tech names, the same in EN and FR) | [done] |
 | Right page: "Direction" / "Domain" and their values, outlined numeral (decor) | copy | `project.{direction,domain}`; `projects.<slug>.{label,domain}` | [done] |
 | Title (h3), task | copy | `projects.<slug>.{title,task}` | [done] |
 | "01 · Role" (role + contribution), "02 · Impact", "03 · Challenge" | copy | `project.{role,impact,challenge}`; `projects.<slug>.{role,contribution,impact,challenge}` | [done] |
 | Links "Live product" / "Live demo" / "GitHub" (new tab) | data + copy | `projects[].links` (`kind`, `href`); `projectsPage.notebook.links.<kind>`, name `layout.newTab` | [done] Tav. VI only. ⚠ TODO(content): URLs of Tav. I, II, IV, V |
-| No link: "Internal product · no public link", "Not built yet" | data + copy | `projects[].linkNote`; `projectsPage.notebook.linkNotes.<note>` | [done] Tav. III, VII |
+| No link: "Internal product · no public link" (lock icon), "Not built yet" (pencil icon), the kit's inline `Empty` | data + copy | `projects[].linkNote`; `projectsPage.notebook.linkNotes.<note>` | [done] Tav. III, VII |
 | Draft: "Have a club? Let’s talk →" → `#contact` | copy | `projectsPage.notebook.draftCta`; shown when `status` is `draft` | [done] |
 | Controls: group "Turn pages", Prev / Next, counter "Project II of VII · fol. 3v — fol. 4r", Contents | copy | `projectsPage.notebook.controls.{label,prev,next,contents,counterContents,counterProject}` | [done] |
 | Announcement after a turn "Spread 3 of 8: Project II, Life Focus Tree" (live region) | copy | `projectsPage.notebook.controls.{announceContents,announceProject}` | [done] |

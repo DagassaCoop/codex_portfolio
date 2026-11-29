@@ -40,7 +40,7 @@ export function SlideCard({ project, headingId }: SlideCardProps) {
       <h3
         id={headingId}
         tabIndex={headingId ? -1 : undefined}
-        className={clsx('cx-h2', styles.title)}
+        className={clsx('cx-h3', styles.title)}
       >
         {tProject('title')}
       </h3>

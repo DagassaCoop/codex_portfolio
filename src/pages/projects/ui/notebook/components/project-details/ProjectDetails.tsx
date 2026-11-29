@@ -1,10 +1,8 @@
-import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
 
 import type { Project } from '@/entities/project';
 import { Badge } from '@/shared/ui/badge';
 
-import styles from './ProjectDetails.module.css';
 import { ProjectMeta } from '../project-meta';
 import { ProjectSections } from '../project-sections';
 import { StackTable } from '../stack-table';
@@ -30,7 +28,7 @@ export function ProjectDetails({ project }: ProjectDetailsProps) {
           <Badge tone="warning">{tStatus(`${project.status}.badge`)}</Badge>
         </div>
       )}
-      <p className={clsx('cx-body', styles.task)}>{tProject('task')}</p>
+      <p className="cx-body">{tProject('task')}</p>
       <ProjectSections slug={project.slug} />
       <StackTable slug={project.slug} />
     </>

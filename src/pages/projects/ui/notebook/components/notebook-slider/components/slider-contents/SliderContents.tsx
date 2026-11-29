@@ -1,6 +1,9 @@
 import clsx from 'clsx';
 import type { Ref } from 'react';
 
+import { Contents, ContentsItem } from '@/shared/ui/contents';
+import { ArrowRightIcon } from '@/shared/ui/icons';
+
 import styles from './SliderContents.module.css';
 
 export type SliderContentsEntry = {
@@ -23,8 +26,8 @@ type SliderContentsProps = {
 
 /**
  * The contents, the notebook's first page on tablets and phones (Projects page design, "pad"):
- * the head, "All projects", then one row per project — the numeral, the title, a dotted leader
- * and → — each a button that slides to the project's page. Rows spread over the page's height.
+ * the head, "All projects", then one kit contents row per project — the numeral, the title, the
+ * dotted leader and → — each sliding to the project's page. Rows spread over the page's height.
  */
 export function SliderContents({
   label,
@@ -40,26 +43,19 @@ export function SliderContents({
         <span className={clsx('cx-label', styles.label)}>{label}</span>
         <span className="cx-cap">{range}</span>
       </div>
-      <h3 className={clsx('cx-h2', styles.title)}>{title}</h3>
-      <ol className={styles.list}>
+      <h3 className="cx-h3">{title}</h3>
+      <Contents className={styles.list}>
         {entries.map((entry, index) => (
-          <li key={entry.id}>
-            <button
-              ref={index === 0 ? firstEntryRef : undefined}
-              type="button"
-              className={clsx('cx-menu-item', styles.entry)}
-              onClick={() => onOpen(index)}
-            >
-              <span className={clsx('cx-label', styles.num)}>{entry.id}</span>
-              <span className={styles.entryTitle}>{entry.title}</span>
-              <span aria-hidden="true" className={styles.leader} />
-              <span aria-hidden="true" className={styles.arrow}>
-                →
-              </span>
-            </button>
-          </li>
+          <ContentsItem
+            key={entry.id}
+            ref={index === 0 ? firstEntryRef : undefined}
+            num={entry.id}
+            title={entry.title}
+            end={<ArrowRightIcon />}
+            onClick={() => onOpen(index)}
+          />
         ))}
-      </ol>
+      </Contents>
     </>
   );
 }

@@ -31,7 +31,7 @@ export function Stats({ label, items, className }: StatsProps) {
       {items.map(({ key, value, label: caption, accent }) => (
         <div key={key} className={styles.cell}>
           <dt className="cx-cap">{caption}</dt>
-          <dd className={clsx(styles.value, accent && styles.accent)}>{value}</dd>
+          <dd className={clsx('cx-h2', accent && styles.accent)}>{value}</dd>
         </div>
       ))}
     </dl>

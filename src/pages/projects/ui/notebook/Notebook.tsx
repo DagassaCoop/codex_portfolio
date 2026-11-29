@@ -128,7 +128,6 @@ export function Notebook() {
           contents={{
             label: t('contents.label'),
             range: t('contents.range', { first, last }),
-            note: t('contents.note'),
             entries: projects.map((project, index) => ({
               tag: t('project.tag', { id: toRoman(project.tav) }),
               title: tProjects(`${project.slug}.title`),

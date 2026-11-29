@@ -1,11 +1,22 @@
-import clsx from 'clsx';
 import { useTranslations } from 'next-intl';
 
-import type { Project, ProjectStatus } from '@/entities/project';
+import type { Project, ProjectLinkNote, ProjectStatus } from '@/entities/project';
 import { buttonClassName, type ButtonSize } from '@/shared/ui/button';
-import { ArrowRightIcon, GithubIcon, GlobeIcon } from '@/shared/ui/icons';
+import { Empty } from '@/shared/ui/empty';
+import {
+  ArrowRightIcon,
+  ArrowUpRightIcon,
+  GithubIcon,
+  GlobeIcon,
+  LockIcon,
+  PencilIcon,
+} from '@/shared/ui/icons';
 
-import styles from './ProjectLinks.module.css';
+/** The icon of each "no public link" note: an internal product, or one not built yet */
+const NOTE_ICONS: Record<ProjectLinkNote, typeof LockIcon> = {
+  internal: LockIcon,
+  notBuilt: PencilIcon,
+};
 
 type ProjectLinksProps = {
   project: Project;
@@ -22,7 +33,7 @@ export function hasProjectLinks(project: Project): boolean {
 
 /**
  * A project's links (Projects page design, Fol. 02.1), without a wrapper: the public links as
- * Secondary buttons (new tab), or the reason there are none in a dashed box, and for a draft the
+ * Secondary buttons (new tab), or the reason there are none (the kit's inline Empty), and for a draft the
  * invitation to talk (→ the contact section).
  */
 export function ProjectLinks({ project, size = 'md' }: ProjectLinksProps) {
@@ -45,16 +56,14 @@ export function ProjectLinks({ project, size = 'md' }: ProjectLinksProps) {
           >
             <Icon />
             {t(`links.${kind}`)}
-            <span aria-hidden="true" className={styles.arrow}>
-              ↗
-            </span>
+            <ArrowUpRightIcon />
           </a>
         );
       })}
       {'linkNote' in project && (
-        <span className={clsx('cx-cap', styles.note, size === 'sm' && styles.noteSm)}>
+        <Empty layout="inline" size={size} icon={<NoteIcon note={project.linkNote} />}>
           {t(`linkNotes.${project.linkNote}`)}
-        </span>
+        </Empty>
       )}
       {project.status === 'draft' && (
         <a href="#contact" className={buttonClassName({ variant: 'link' })}>
@@ -64,4 +73,9 @@ export function ProjectLinks({ project, size = 'md' }: ProjectLinksProps) {
       )}
     </>
   );
+}
+
+function NoteIcon({ note }: { note: ProjectLinkNote }) {
+  const NoteIconShape = NOTE_ICONS[note];
+  return <NoteIconShape />;
 }

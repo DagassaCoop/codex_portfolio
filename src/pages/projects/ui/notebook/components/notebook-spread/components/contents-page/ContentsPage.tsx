@@ -1,6 +1,8 @@
 import clsx from 'clsx';
 import type { Ref } from 'react';
 
+import { Contents, ContentsItem } from '@/shared/ui/contents';
+
 import styles from './ContentsPage.module.css';
 
 export type ContentsEntry = {
@@ -15,8 +17,6 @@ type ContentsPageProps = {
   /** "Contents", "Projects I — VII" */
   label: string;
   range: string;
-  /** The marginal note at the bottom (decor) */
-  note: string;
   entries: ContentsEntry[];
   /** Opens the project's spread: its index in `entries` */
   onOpen: (index: number) => void;
@@ -25,46 +25,29 @@ type ContentsPageProps = {
 };
 
 /**
- * The contents, the notebook's first left page (Projects page design, Fol. 02.1): one row per
- * project — "Project II", the title, a dotted leader and the folio — each a button that turns to
- * its spread. The rows use the kit's menu item look; outside a menu they keep the dashed focus line.
+ * The contents, the notebook's first left page (Projects page design, Fol. 02.1): one kit
+ * contents row per project — "Project II", the title, the dotted leader and the folio — each
+ * turning to its spread.
  */
-export function ContentsPage({
-  label,
-  range,
-  note,
-  entries,
-  onOpen,
-  firstEntryRef,
-}: ContentsPageProps) {
+export function ContentsPage({ label, range, entries, onOpen, firstEntryRef }: ContentsPageProps) {
   return (
     <>
       <div className={styles.head}>
         <span className={clsx('cx-label', styles.label)}>{label}</span>
         <span className="cx-cap">{range}</span>
       </div>
-      <ol className={styles.list}>
+      <Contents>
         {entries.map((entry, index) => (
-          <li key={entry.tag}>
-            <button
-              ref={index === 0 ? firstEntryRef : undefined}
-              type="button"
-              className={clsx('cx-menu-item', styles.entry)}
-              onClick={() => onOpen(index)}
-            >
-              <span className={clsx('cx-label', styles.tag)}>{entry.tag}</span>
-              <span className={styles.title}>{entry.title}</span>
-              <span aria-hidden="true" className={styles.leader} />
-              <span aria-hidden="true" className={clsx('cx-cap', styles.folio)}>
-                {entry.folio}
-              </span>
-            </button>
-          </li>
+          <ContentsItem
+            key={entry.tag}
+            ref={index === 0 ? firstEntryRef : undefined}
+            num={entry.tag}
+            title={entry.title}
+            end={entry.folio}
+            onClick={() => onOpen(index)}
+          />
         ))}
-      </ol>
-      <span aria-hidden="true" className={clsx('cx-marg', styles.note)}>
-        {note}
-      </span>
+      </Contents>
     </>
   );
 }

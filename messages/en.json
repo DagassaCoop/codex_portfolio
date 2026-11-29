@@ -205,14 +205,12 @@
       "roledescription": "notebook",
       "contents": {
         "label": "Contents",
-        "range": "Projects {first} — {last}",
-        "note": "— turn the page: every project is one spread."
+        "range": "Projects {first} — {last}"
       },
       "titlePage": {
         "label": "Fol. 02.1 · Notebook",
         "title": "Projects",
         "range": "{first} — {last}",
-        "subtitle": "A notebook of things I have built",
         "text": "Seven projects, one per spread. Turn the page — or pick one from the contents.",
         "signature": "{name} · Frontend / Fullstack"
       },

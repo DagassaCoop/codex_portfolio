@@ -29,13 +29,13 @@ export type Spread = {
 type NotebookSpreadProps = {
   /** Spread 0 is the contents and the title page, then one per project */
   spreads: Spread[];
-  contents: { label: string; range: string; note: string; entries: ContentsEntry[] };
+  contents: { label: string; range: string; entries: ContentsEntry[] };
   labels: { controls: string; prev: string; next: string; contents: string };
 };
 
 type Turn = { from: number; to: number; phase: 0 | 1 };
 
-/** How long a leaf takes to turn (Projects page design); the fallback waits a little longer */
+/** How long a leaf takes to turn: the same as --t-turn (tokens.css); the fallback waits a little longer */
 const TURN_MS = 820;
 
 /** What gets focus once the page has turned */
@@ -220,7 +220,7 @@ export function NotebookSpread({ spreads, contents, labels }: NotebookSpreadProp
           </Button>
         </ButtonGroup>
         <div className={styles.status}>
-          <span className={clsx('cx-label', styles.counter)}>{spreads[target]!.counter}</span>
+          <span className="cx-label">{spreads[target]!.counter}</span>
           <Button
             variant="mono"
             size="sm"

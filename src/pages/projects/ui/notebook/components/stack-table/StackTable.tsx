@@ -3,6 +3,8 @@ import { useTranslations } from 'next-intl';
 
 import type { ProjectSlug } from '@/entities/project';
 import { Badge } from '@/shared/ui/badge';
+import { BadgeList } from '@/shared/ui/badge-list';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/shared/ui/table';
 
 import { readStack } from './readStack';
 import styles from './StackTable.module.css';
@@ -14,9 +16,8 @@ type StackTableProps = {
 };
 
 /**
- * A project's stack (Projects page design, Fol. 02.1): a framed table, "Stack" and the number of
- * technologies on a sunk strip, then the groups, each a caption and its badges. On a narrow
- * table (the dialog on phones) the badges go under the caption.
+ * A project's stack (Projects page design, Fol. 02.1) as the kit's spec sheet table: the head
+ * "Stack" and the number of technologies, then a row per group, its caption and its badges.
  */
 export function StackTable({ slug, fill = false }: StackTableProps) {
   const t = useTranslations('projectsPage.notebook.project');
@@ -25,27 +26,31 @@ export function StackTable({ slug, fill = false }: StackTableProps) {
   const count = stack.reduce((sum, group) => sum + group.items.length, 0);
 
   return (
-    <div className={clsx(styles.stack, fill && styles.fill)}>
-      <div className={styles.head}>
-        <span className={clsx('cx-label', styles.label)}>{t('stack')}</span>
-        <span className="cx-cap">{t('stackCount', { count: String(count).padStart(2, '0') })}</span>
-      </div>
-      <dl className={styles.groups}>
+    <Table wrapClassName={clsx(fill && styles.fill)}>
+      <TableHead>
+        <TableRow>
+          <TableHeader>{t('stack')}</TableHeader>
+          <TableHeader numeric>
+            {t('stackCount', { count: String(count).padStart(2, '0') })}
+          </TableHeader>
+        </TableRow>
+      </TableHead>
+      <TableBody>
         {stack.map((group) => (
-          <div key={group.label} className={styles.group}>
-            <dt className={clsx('cx-cap', styles.groupLabel)}>{group.label}</dt>
-            <dd className={styles.groupItems}>
-              <ul className="cx-inline">
+          <TableRow key={group.label}>
+            <TableCell className={styles.groupLabel}>
+              <span className="cx-cap">{group.label}</span>
+            </TableCell>
+            <TableCell>
+              <BadgeList collapse={false}>
                 {group.items.map((item) => (
-                  <li key={item}>
-                    <Badge>{item}</Badge>
-                  </li>
+                  <Badge key={item}>{item}</Badge>
                 ))}
-              </ul>
-            </dd>
-          </div>
+              </BadgeList>
+            </TableCell>
+          </TableRow>
         ))}
-      </dl>
-    </div>
+      </TableBody>
+    </Table>
   );
 }

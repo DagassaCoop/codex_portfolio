@@ -28,7 +28,7 @@ export function ProjectTextPage({ project, headingId }: ProjectTextPageProps) {
       <h3 id={headingId} tabIndex={-1} className={clsx('cx-h2', styles.title)}>
         {tProject('title')}
       </h3>
-      <p className={clsx('cx-body', styles.task)}>{tProject('task')}</p>
+      <p className="cx-body">{tProject('task')}</p>
       <ProjectSections slug={project.slug} />
       <div className={clsx('cx-inline', styles.foot)}>
         <ProjectLinks project={project} size="sm" />

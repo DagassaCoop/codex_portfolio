@@ -5,14 +5,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 10px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--ink);
 }
 
 .meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 28px;
+  gap: 12px 32px;
   margin: 0;
 }
 
@@ -20,7 +20,7 @@
 .item {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .item dd {
