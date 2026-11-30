@@ -1,21 +1,22 @@
 {
   "meta": {
-    "title": "Dmytro Bondar — Frontend / Fullstack Developer",
-    "description": "Portfolio of Dmytro Bondar, Frontend / Fullstack Developer in Toronto, ON."
+    "title": "Dmytro Bondar — Full-Stack Developer",
+    "description": "Dmytro Bondar, full-stack developer in Toronto, ON. TypeScript, React and Node.js, from the UI to the database. Open to full-time roles."
   },
   "home": {
     "hero": {
       "folio": "Fol. 01",
       "sheet": "Frontispiece · Home",
-      "role": "Frontend & Fullstack developer",
-      "lead": "I build multi-brand products in React, TypeScript and Next.js — one shared core of logic and UI, every brand shipped from it.",
-      "available": "Available for work",
+      "role": "Full-stack developer",
+      "lead": "I build web apps in TypeScript — React, Next.js and Node.js — from the UI to the database, with AI coding agents and tests at every step.",
+      "available": "Available now · full-time",
       "unavailable": "Not available",
-      "location": "Toronto, ON · UTC−5",
+      "location": "Toronto, ON · ET",
+      "workPermit": "Open work permit",
       "viewWork": "View work",
-      "downloadCv": "Download CV",
+      "downloadCv": "Download résumé",
       "rota": {
-        "label": "A hollow gear in the centre, outlined like the DMYTRO name. Four straight lines run from it to four circles set on an oval ring around it, each holding a small cropped outline drawing: a monitor on a stand for Client at top left, a stack of three rack servers for Server at top right, a database cylinder for Database at bottom right, a neural network for AI at bottom left. The circles are joined by the ring, clockwise: HTTP between client and server, SQL between server and database, context and embeddings between database and AI, prompt and stream between AI and client.",
+        "label": "A hollow gear in the center, outlined like the DMYTRO name. Four straight lines run from it to four circles set on an oval ring around it, each holding a small cropped outline drawing: a monitor on a stand for Client at top left, a stack of three rack servers for Server at top right, a database cylinder for Database at bottom right, a neural network for AI at bottom left. The circles are joined by the ring, clockwise: HTTP between client and server, SQL between server and database, context and embeddings between database and AI, prompt and stream between AI and client.",
         "hub": "Z 16 · Ø 208 · BORE Ø 116",
         "stamp": "1 HUB · 4 PARTS · RING 340 × 236",
         "ring": {
@@ -58,23 +59,23 @@
       "folio": "Fol. 03r",
       "sheet": "Practice · {count, plural, one {# direction} other {# directions}}",
       "title": "What I do",
-      "dimension": "{count, plural, one {# DIRECTION} other {# DIRECTIONS}} · 1 ENGINEER",
+      "dimension": "{count, plural, one {# DIRECTION} other {# DIRECTIONS}} · 1 DEVELOPER",
       "direction": "Dir. {number}",
       "directions": {
-        "architecture": {
-          "title": "Frontend architecture",
-          "text": "Monorepos where business logic and UI are written once, and every brand is a thin template on top.",
-          "tags": ["Monorepo", "Shared logic", "UI Kit", "Multi-brand"]
-        },
-        "product": {
-          "title": "Product UI",
-          "text": "Interfaces in React, TypeScript and Next.js with every state designed — loading, empty, error, disabled — and usable from the keyboard.",
-          "tags": ["React", "Next.js", "Accessibility", "UI states"]
-        },
         "fullstack": {
-          "title": "Fullstack",
-          "text": "Node.js services, API layers and integrations — OAuth gateways, permissions and the CI/CD that ships them.",
-          "tags": ["Node.js", "API", "OAuth 2", "CI/CD"]
+          "title": "Full-stack features",
+          "text": "Features from the screen to the database: API routes and controllers, validated data, and the contracts between server and client.",
+          "tags": ["Node.js", "NestJS", "PostgreSQL", "OAuth 2.0"]
+        },
+        "frontend": {
+          "title": "Frontend & UI systems",
+          "text": "React interfaces built on shared UI kits, with every state designed — loading, empty, error — and usable from the keyboard.",
+          "tags": ["React", "UI kit", "Accessibility"]
+        },
+        "aiDelivery": {
+          "title": "AI-assisted delivery",
+          "text": "Claude Code, context files and subagents, run from a step-by-step plan: git flow, automated tests at every stage, a personal review of the key paths.",
+          "tags": ["Claude Code", "Subagents", "MCP", "Playwright"]
         }
       },
       "stack": {
@@ -96,21 +97,22 @@
             "label": "Commercial experience",
             "value": "4+ yrs"
           },
-          "brands": {
-            "label": "Production brands, one codebase",
-            "value": "5"
+          "canada": {
+            "label": "Canadian experience",
+            "note": "Toronto · Mississauga",
+            "value": "1+ yr"
           },
           "projects": {
-            "label": "Web projects shipped in React",
+            "label": "React projects shipped",
             "value": "10+"
           },
           "performance": {
-            "label": "Best performance gain",
-            "value": "+31%"
+            "label": "Lighthouse score, WordPress site",
+            "value": "+31 pts"
           },
           "countries": {
             "label": "Countries worked in",
-            "note": "Kharkiv · Dublin · Toronto",
+            "note": "Ukraine · Ireland · Canada",
             "value": "3"
           },
           "education": {
@@ -433,15 +435,15 @@
       "github": "GitHub",
       "linkedin": "LinkedIn",
       "email": "Email",
-      "cv": "Download CV, PDF",
-      "cvTip": "CV · PDF",
+      "cv": "Download résumé, PDF",
+      "cvTip": "Résumé · PDF",
       "scroll": "Scroll · Fol. 01 — 04"
     },
     "footer": {
       "label": "Title block",
       "drawnBy": "Drawn by",
       "role": "Role",
-      "roleValue": "Frontend / Fullstack",
+      "roleValue": "Full-stack developer",
       "rev": "Rev.",
       "location": "Location",
       "locationValue": "Toronto, ON",
@@ -645,44 +647,57 @@
   "experience": {
     "brightit": {
       "role": "Frontend Developer",
+      "about": "IGaming operator running multiple consumer brands across regulated North American and European markets.",
       "points": [
-        "Built features and reviewed code across five production brands.",
-        "Worked in a monorepo: shared business logic, a UI Kit library and a per-brand app template.",
-        "Deployed to test and production through GitLab CI/CD."
+        "Delivered features across 5 production brands from a shared monorepo: business-logic and UI kit libraries plus a per-brand app template.",
+        "Shipped 2 redesigns and 1 new brand with the team; each redesign meant about 40–50 new components.",
+        "Built seasonal campaigns for 3 brands — Halloween, New Year, summer: banners, promo sections and custom modals.",
+        "Owned test and production deployments for all 5 brands, with 1–2 production releases a week; customized the GitLab CI/CD pipelines and fixed recurring failures.",
+        "Reviewed code daily and integrated features with backend APIs, working in Scrum with backend, design, QA and business teams.",
+        "Used AI tools to automate routine tasks and analyze the existing codebase."
       ]
     },
     "fitofan": {
-      "role": "Full Stack Developer",
+      "role": "Full-Stack Developer",
+      "about": "Sports platform startup: tournaments, clubs and athlete profiles.",
       "points": [
-        "Built the client of a sports platform in Next.js and TypeScript.",
-        "Designed the API layer behind an OAuth gateway.",
-        "Worked directly with design and backend."
+        "Built the platform’s web app as the sole frontend developer: Next.js, TypeScript, Tailwind CSS, shadcn/ui, Zustand, React Hook Form with Zod, Firebase.",
+        "Developed NestJS endpoints for new client features: routes and controllers from the request to PostgreSQL, with validated data and new API contracts for the client.",
+        "Worked directly with the designer, backend developers and product owner to take features from concept to release."
       ]
     },
     "innopharma": {
-      "role": "Full Stack Developer",
+      "role": "Full-Stack Developer",
+      "about": "Pharma-technology company that builds lab granulation equipment and the software that controls and automates the process.",
       "points": [
-        "Migrated AngularJS to Vue + TypeScript: +27% performance, 3× faster debugging and feature work.",
-        "Shipped a new product feature end to end.",
-        "Implemented permissions on OAuth 2.",
+        "Migrated the product from AngularJS to Vue and TypeScript: rendering 27% faster.",
+        "Built the dashboard that configures the automated granulation process: multiple stages, fine-grained settings at each stage and the logic between them.",
+        "Added new API endpoints to the Express server and deployed the frontend through Jenkins.",
+        "Integrated the client with the company’s OAuth 2.0 server and implemented permissions on top of it.",
         "Ran two TypeScript trainings for the team.",
-        "Automated lab workflows together with a chemist; Docker + Jenkins."
+        "Worked with a chemist to automate lab workflows."
       ]
     },
     "goracio": {
       "role": "Frontend Developer",
+      "about": "Full-cycle web design studio: from the project brief to the design and the finished site.",
       "points": [
-        "Delivered 10+ projects in React.",
-        "Optimised a CMS-based site: +31% performance.",
-        "Built features for CMS-based sites."
+        "Delivered 10+ client projects in React.",
+        "Raised the Lighthouse score of a WordPress site by 31 points.",
+        "Built features for WordPress client sites."
       ]
     },
     "distributed-lab": {
-      "role": "Internet Researcher",
-      "points": []
+      "role": "Research Intern",
+      "about": "Startup building its own blockchain platforms.",
+      "points": [
+        "Researched new technologies for the company’s blockchain products: read their documentation and analyzed what each one does.",
+        "Wrote reports with the key findings for the technical team, which made the integration decisions."
+      ]
     },
     "khpi": {
       "role": "BSc, Computer Science",
+      "about": "",
       "points": []
     }
   },
@@ -700,7 +715,7 @@
     },
     "links": {
       "label": "Files and profiles",
-      "cv": "CV · PDF",
+      "cv": "Résumé · PDF",
       "linkedin": "LinkedIn",
       "github": "GitHub"
     },

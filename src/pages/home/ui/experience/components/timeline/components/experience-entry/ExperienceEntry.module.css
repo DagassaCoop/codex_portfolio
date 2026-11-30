@@ -10,6 +10,15 @@ li:last-child > .body {
   padding-bottom: 24px;
 }
 
+/* A line about the company, above what was done */
+.about {
+  margin: 4px 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
 /* What was done: a bulleted list with sanguine markers */
 .points {
   display: flex;
@@ -27,8 +36,4 @@ li:last-child > .body {
 
 .points > li::marker {
   color: var(--sanguine);
-}
-
-.stack {
-  margin-top: 6px;
 }

@@ -12,6 +12,7 @@
       "available": "Disponible",
       "unavailable": "Non disponible",
       "location": "Toronto (ON) · UTC−5",
+      "workPermit": "Permis de travail ouvert",
       "viewWork": "Voir les projets",
       "downloadCv": "Télécharger le CV",
       "rota": {
@@ -61,20 +62,20 @@
       "dimension": "{count, plural, one {# DIRECTION} other {# DIRECTIONS}} · 1 INGÉNIEUR",
       "direction": "Dir. {number}",
       "directions": {
-        "architecture": {
-          "title": "Architecture frontend",
-          "text": "Des monorepos où la logique métier et l’interface s’écrivent une seule fois, chaque marque n’étant qu’un mince gabarit par-dessus.",
-          "tags": ["Monorepo", "Logique partagée", "UI Kit", "Multimarque"]
-        },
-        "product": {
-          "title": "Interfaces produit",
-          "text": "Des interfaces en React, TypeScript et Next.js dont chaque état est conçu — chargement, vide, erreur, désactivé — et utilisables au clavier.",
-          "tags": ["React", "Next.js", "Accessibilité", "États d’interface"]
-        },
         "fullstack": {
-          "title": "Fullstack",
-          "text": "Services Node.js, couches d’API et intégrations : passerelles OAuth, permissions et la CI/CD qui les livre.",
-          "tags": ["Node.js", "API", "OAuth 2", "CI/CD"]
+          "title": "Fonctionnalités full-stack",
+          "text": "Des fonctionnalités de l’écran à la base de données : routes d’API et contrôleurs, données validées, et les contrats entre serveur et client.",
+          "tags": ["Node.js", "NestJS", "PostgreSQL", "OAuth 2.0"]
+        },
+        "frontend": {
+          "title": "Frontend et systèmes d’interface",
+          "text": "Des interfaces Vue et React bâties sur des UI kits partagés, chaque état conçu — chargement, vide, erreur — et utilisables au clavier.",
+          "tags": ["Vue", "React", "UI kit", "Accessibilité"]
+        },
+        "aiDelivery": {
+          "title": "Livraison assistée par l’IA",
+          "text": "Je travaille avec Claude Code, des fichiers de contexte et des sous-agents à partir d’un plan étape par étape : git flow, tests automatisés à chaque étape, ma propre revue des parties clés.",
+          "tags": ["Claude Code", "Sous-agents", "MCP", "Playwright"]
         }
       },
       "stack": {
@@ -96,9 +97,10 @@
             "label": "Expérience commerciale",
             "value": "4+ ans"
           },
-          "brands": {
-            "label": "Marques en production, une seule base de code",
-            "value": "5"
+          "canada": {
+            "label": "Expérience au Canada",
+            "note": "Toronto · Mississauga",
+            "value": "1+ an"
           },
           "projects": {
             "label": "Projets web livrés en React",
@@ -645,6 +647,7 @@
   "experience": {
     "brightit": {
       "role": "Développeur Frontend",
+      "about": "Prestataire pour Soft2Bet, opérateur iGaming qui gère plusieurs marques grand public sur des marchés réglementés d’Amérique du Nord et d’Europe.",
       "points": [
         "Développement de fonctionnalités et revue de code sur cinq marques en production.",
         "Travail dans un monorepo : logique métier partagée, bibliothèque UI Kit et gabarit d’application par marque.",
@@ -653,6 +656,7 @@
     },
     "fitofan": {
       "role": "Développeur Full Stack",
+      "about": "Startup de plateforme sportive : tournois, clubs et profils d’athlètes.",
       "points": [
         "Développement du client d’une plateforme sportive en Next.js et TypeScript.",
         "Conception de la couche d’API derrière une passerelle OAuth.",
@@ -661,6 +665,7 @@
     },
     "innopharma": {
       "role": "Développeur Full Stack",
+      "about": "Entreprise de technologie pharmaceutique qui fabrique des équipements de granulation de laboratoire et le logiciel qui pilote et automatise le procédé.",
       "points": [
         "Migration d’AngularJS vers Vue + TypeScript : +27 % de performances, débogage et développement 3× plus rapides.",
         "Livraison d’une nouvelle fonctionnalité produit de bout en bout.",
@@ -671,6 +676,7 @@
     },
     "goracio": {
       "role": "Développeur Frontend",
+      "about": "Studio de web design à cycle complet : du cahier des charges au design et au site livré.",
       "points": [
         "Plus de 10 projets livrés en React.",
         "Optimisation d’un site sous CMS : +31 % de performances.",
@@ -679,10 +685,12 @@
     },
     "distributed-lab": {
       "role": "Chercheur web",
+      "about": "Startup blockchain qui développe ses propres plateformes blockchain.",
       "points": []
     },
     "khpi": {
       "role": "Licence (BSc), informatique",
+      "about": "",
       "points": []
     }
   },

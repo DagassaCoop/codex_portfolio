@@ -8,7 +8,7 @@ import { StackStrip } from './components/stack-strip';
 import styles from './Services.module.css';
 
 /** The practice's directions, in order (copy: `home.services.directions.<key>`) */
-const DIRECTIONS: readonly DirectionKey[] = ['architecture', 'product', 'fullstack'];
+const DIRECTIONS: readonly DirectionKey[] = ['fullstack', 'frontend', 'aiDelivery'];
 
 /**
  * Fol. 03r, What I do (Home page design, section 1.3): three directions side by side in one panel

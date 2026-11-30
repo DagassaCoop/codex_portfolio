@@ -40,7 +40,7 @@
   .cx-trace-rail::before {
     content: '';
     position: absolute;
-    top: 0;
+    top: 3px;
     bottom: 0;
     left: 50%;
     border-left: 1px solid var(--ink);

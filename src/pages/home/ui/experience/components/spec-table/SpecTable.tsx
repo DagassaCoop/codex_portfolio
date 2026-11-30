@@ -8,15 +8,15 @@ import styles from './SpecTable.module.css';
 /** Italian caption, part of the drawing layer: not translated (context/SITEMAP.md) */
 const CAPTION = 'Tav. — specifica dell’autore';
 
-type RowKey = 'experience' | 'brands' | 'projects' | 'performance' | 'countries' | 'education';
+/** Rows with a line under the label (`rows.<key>.note`) */
+type NoteRowKey = 'canada' | 'countries';
+type RowKey = 'experience' | 'projects' | 'performance' | 'education' | NoteRowKey;
 
 /** Rows in order; `accent`: the one highlighted value, `text`: a value in words, `note`: a line under the label */
-const ROWS: { key: RowKey; accent?: boolean; text?: boolean; note?: boolean }[] = [
+const ROWS: { key: RowKey; accent?: boolean; text?: boolean; note?: NoteRowKey }[] = [
   { key: 'experience' },
-  { key: 'brands' },
-  { key: 'projects' },
-  { key: 'performance', accent: true },
-  { key: 'countries', note: true },
+  { key: 'canada', note: 'canada' },
+  { key: 'countries', note: 'countries' },
   { key: 'education', text: true },
 ];
 
@@ -45,7 +45,7 @@ export function SpecTable({ className }: SpecTableProps) {
             <TableRow key={key}>
               <TableCell>
                 {t(`rows.${key}.label`)}
-                {note && <span className={styles.note}>{t(`rows.countries.note`)}</span>}
+                {note && <span className={styles.note}>{t(`rows.${note}.note`)}</span>}
               </TableCell>
               <TableCell
                 numeric

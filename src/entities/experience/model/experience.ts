@@ -7,11 +7,9 @@ export const experience = [
     kind: 'job',
     company: 'BrightIT · Soft2Bet',
     start: { year: 2025, month: 10 },
-    end: { year: 2026, month: 11 },
+    end: { year: 2026, month: 10 },
     location: 'Toronto',
     format: 'onSite',
-    employment: 'contractFullTime',
-    stack: ['React', 'TypeScript', 'Monorepo', 'GitLab CI/CD'],
   },
   {
     id: 'fitofan',
@@ -22,7 +20,6 @@ export const experience = [
     location: 'Mississauga',
     format: 'onSite',
     employment: 'contract',
-    stack: ['Next.js', 'TypeScript', 'OAuth'],
   },
   {
     id: 'innopharma',
@@ -30,9 +27,8 @@ export const experience = [
     company: 'Innopharma Technology',
     start: { year: 2022, month: 12 },
     end: { year: 2024, month: 5 },
-    location: 'Dublin',
+    location: 'Ireland',
     format: 'hybrid',
-    stack: ['Vue', 'TypeScript', 'AngularJS', 'Docker', 'Jenkins'],
   },
   {
     id: 'goracio',
@@ -42,7 +38,6 @@ export const experience = [
     end: { year: 2021, month: 10 },
     location: 'Ukraine',
     format: 'onSite',
-    stack: ['React', 'CMS'],
   },
   {
     id: 'distributed-lab',
@@ -50,17 +45,16 @@ export const experience = [
     company: 'Distributed Lab',
     start: { year: 2019, month: 2 },
     end: { year: 2019, month: 5 },
-    location: 'Kharkiv',
-    stack: [],
+    location: 'Ukraine',
+    format: 'onSite',
   },
   {
     id: 'khpi',
     kind: 'education',
-    company: 'NTU «KhPI»',
+    company: 'National Technical University «Kharkiv Polytechnic Institute»',
     start: { year: 2018 },
     end: { year: 2022 },
-    location: 'Kharkiv',
-    stack: [],
+    location: 'Ukraine',
   },
 ] as const satisfies readonly ExperienceData[];
 

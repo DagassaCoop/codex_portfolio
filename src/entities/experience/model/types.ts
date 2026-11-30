@@ -6,7 +6,8 @@ export type Employment = 'contractFullTime' | 'contract';
 
 /**
  * A job or a study: language-independent data (PROJECT_OVERVIEW.md §5).
- * Its copy lives in `messages` under `experience.<id>`: `role`, `points`.
+ * Its copy lives in `messages` under `experience.<id>`: `role`, `about` (one line about the
+ * company, empty for none), `points`.
  */
 export type ExperienceData = {
   /** Stable id: the key of its copy */
@@ -16,10 +17,8 @@ export type ExperienceData = {
   company: string;
   start: YearMonth;
   end: YearMonth;
-  /** City or country (not translated) */
+  /** The city for jobs in Canada, the country elsewhere (not translated) */
   location: string;
   format?: WorkFormat;
   employment?: Employment;
-  /** Technologies (not translated) */
-  stack: readonly string[];
 };

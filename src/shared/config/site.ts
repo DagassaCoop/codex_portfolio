@@ -27,8 +27,22 @@ export const siteConfig = {
    * Names are not translated.
    */
   stack: {
-    main: ['React', 'TypeScript', 'Next.js', 'Vue', 'Node.js'],
-    other: ['GraphQL', 'Prisma', 'AngularJS', 'Docker', 'Jenkins', 'GitLab CI/CD'],
+    main: ['TypeScript', 'React', 'Next.js', 'Vue', 'Node.js', 'NestJS'],
+    other: [
+      'PostgreSQL',
+      'MongoDB',
+      'Supabase',
+      'Firebase',
+      'Express',
+      'GraphQL',
+      'Prisma',
+      'Tailwind CSS',
+      'AWS',
+      'Vitest',
+      'Playwright',
+      'Docker',
+      'GitLab CI/CD',
+    ],
   },
 
   /** Profiles, contacts and files (social rail, footer) */

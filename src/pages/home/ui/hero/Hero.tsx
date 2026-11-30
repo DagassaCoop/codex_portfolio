@@ -57,6 +57,7 @@ export function Hero() {
               <Badge dot>{t('unavailable')}</Badge>
             )}
             <Badge>{t('location')}</Badge>
+            <Badge>{t('workPermit')}</Badge>
           </div>
 
           <div className={clsx('cx-inline', styles.actions)}>

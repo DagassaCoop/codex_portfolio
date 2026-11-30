@@ -7,7 +7,7 @@ import { BadgeList } from '@/shared/ui/badge-list';
 
 import styles from './Direction.module.css';
 
-export type DirectionKey = 'architecture' | 'product' | 'fullstack';
+export type DirectionKey = 'fullstack' | 'frontend' | 'aiDelivery';
 
 type DirectionProps = {
   /** Its copy: `home.services.directions.<name>` */
