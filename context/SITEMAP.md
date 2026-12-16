@@ -21,7 +21,8 @@
 | **Project data** | Slug, Tav. number, direction, status, years, company and country, stack, `featured`, links | `src/entities/project/model` |
 | **Experience data** | Company, dates, city, format, stack | `src/entities/experience/model` |
 | **Decor** (not content) | Ruler letters, construction labels, dimension values | Constants next to the component that draws them; `aria-hidden`, not translated |
-| **Files** | CV (PDF), images, favicons | `public/` |
+| **Files** | CV (PDF), images | `public/` |
+| **Tab icon** | The Rota hub gear (16 teeth, bore with keyway, sanguine axis); ink, paper in dark mode | `app/icon.svg` (Next.js file convention; geometry from `GEAR` in `src/pages/home/ui/hero/components/rota/rota.paths.ts`) |
 
 Rules:
 

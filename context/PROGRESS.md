@@ -61,6 +61,13 @@ _One entry per meaningful step. Template:_
 
 <!-- entries below, newest first -->
 
+### 2026-12-15 — Tab icon: the Rota gear
+- **Status:** [done]
+- **What:** `app/icon.svg`, the hero's hub gear as a solid silhouette: the `GEAR` outline, the bore narrowed from r 58 to r 50 (so the ring reads at 16px) with its keyway, a sanguine axis dot. Ink fill, paper fill under `prefers-color-scheme: dark`.
+- **Where:** `app/icon.svg`.
+- **Verified:** `xmllint`; rendered at 16 / 32 / 64 / 128px on light and dark tab colours (Playwright); `build` emits `<link rel="icon" href="/icon.svg?…" type="image/svg+xml">`.
+- **Follow-ups:** no `apple-icon` (PNG) yet; `README.md` from the remote commit a910efc fails `format:check`.
+
 ### 2026-12-15 — Frontend positioning; experience, About and Toolbox from the résumé
 - **Status:** [done]
 - **What:** title "Frontend developer" in meta, hero, footer and the About dimension; every job's points, the biography, the Dublin / Toronto city summaries and the Toolbox (9 drawers, new kinds `state` and `design`) from `frontend-cv-038.md`; core stack with Tailwind CSS. About's city files no longer render `entry.stack` (removed from the data in 47b8d6e, which broke `typecheck`). Copy details: COPY_LOG.md §5.
