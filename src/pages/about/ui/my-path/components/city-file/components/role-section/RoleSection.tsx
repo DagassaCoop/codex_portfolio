@@ -2,8 +2,6 @@ import clsx from 'clsx';
 import { useLocale, useTranslations } from 'next-intl';
 
 import { formatPeriod, type Experience } from '@/entities/experience';
-import { Badge } from '@/shared/ui/badge';
-import { BadgeList } from '@/shared/ui/badge-list';
 
 import styles from './RoleSection.module.css';
 import { formatLength } from '../../../../../../lib';
@@ -18,7 +16,8 @@ type RoleSectionProps = {
 
 /**
  * A job in a city's file (About page design): "01 · Contract, full-time · On-site", the company
- * (h4), the role, the dates and length, what was done, the stack.
+ * (h4), the role, the dates and length, what was done. No stack badges: the points name the
+ * technologies (COPY_LOG.md).
  */
 export function RoleSection({ entry, number, withPlace }: RoleSectionProps) {
   const locale = useLocale();
@@ -51,13 +50,6 @@ export function RoleSection({ entry, number, withPlace }: RoleSectionProps) {
             </li>
           ))}
         </ul>
-      )}
-      {entry.stack.length > 0 && (
-        <BadgeList collapse={false} className={styles.stack}>
-          {entry.stack.map((name) => (
-            <Badge key={name}>{name}</Badge>
-          ))}
-        </BadgeList>
       )}
     </section>
   );

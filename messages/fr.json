@@ -1,14 +1,14 @@
 {
   "meta": {
-    "title": "Dmytro Bondar — Développeur Frontend / Fullstack",
-    "description": "Portfolio de Dmytro Bondar, développeur Frontend / Fullstack à Toronto (ON)."
+    "title": "Dmytro Bondar — Développeur frontend",
+    "description": "Dmytro Bondar, développeur frontend à Toronto (ON). React, TypeScript et Next.js : UI kits, interfaces accessibles et tableaux de bord produit. Ouvert aux postes à temps plein."
   },
   "home": {
     "hero": {
       "folio": "Fol. 01",
       "sheet": "Frontispice · Accueil",
-      "role": "Développeur Frontend & Fullstack",
-      "lead": "Je conçois des produits multimarques avec React, TypeScript et Next.js : un seul socle de logique et d’interface, chaque marque livrée à partir de lui.",
+      "role": "Développeur frontend",
+      "lead": "Je construis des interfaces en production avec React, TypeScript et Next.js — UI kits, composants accessibles et tableaux de bord — là où design et code ne font qu’un.",
       "available": "Disponible",
       "unavailable": "Non disponible",
       "location": "Toronto (ON) · UTC−5",
@@ -277,11 +277,11 @@
         "current": "Fol. 03 · À propos"
       },
       "title": "À propos",
-      "dimension": "{name} · Frontend / Fullstack",
-      "lead": "Je suis Dmytro — développeur frontend et fullstack, je construis les parties d’un produit sur lesquelles les autres construisent.",
+      "dimension": "{name} · Développeur frontend",
+      "lead": "Je suis Dmytro — développeur frontend, je construis des interfaces en production avec React, TypeScript et Next.js, là où design et code ne font qu’un.",
       "body": [
-        "J’ai étudié l’informatique à Kharkiv et commencé dans un studio de design, en livrant des sites React pour des clients. À Dublin, j’ai travaillé sur un logiciel de laboratoire : j’ai migré le produit d’AngularJS vers Vue et TypeScript, et formé l’équipe à TypeScript en chemin.",
-        "Depuis 2025, je vis à Toronto. Aujourd’hui, je travaille sur une plateforme iGaming multimarque — un monorepo avec une logique métier partagée, un UI Kit et un gabarit à partir duquel chaque marque est construite. Je tiens à une architecture claire, à des interfaces où chaque état est conçu, et à un code que le prochain développeur peut lire."
+        "J’ai étudié l’informatique à Kharkiv et commencé dans un studio de web design, en transformant le travail de ses designers en sites React pour plus de 10 clients. À Dublin, j’ai travaillé sur un logiciel de laboratoire pour une entreprise de technologie pharmaceutique : j’ai interrogé les chimistes qui l’utilisaient, conçu et livré un éditeur de procédé en glisser-déposer et des tableaux de bord en temps réel, migré le client d’AngularJS vers Vue et TypeScript, et formé l’équipe à TypeScript en chemin.",
+        "Depuis 2025, je vis à Toronto. J’ai construit l’application web d’une startup sportive en tant que seul développeur frontend, avec un système de formulaires en plusieurs étapes adopté par l’équipe, puis l’interface d’une plateforme iGaming à cinq marques : des composants d’UI kit partagés et accessibles, et deux refontes de marque. J’utilise Claude Code et Cursor au quotidien, et je réponds de la qualité de ce qui part en production."
       ],
       "facts": {
         "label": "En bref",
@@ -337,12 +337,12 @@
         "dublin": {
           "name": "Dublin",
           "span": "{length}",
-          "summary": "Un logiciel de laboratoire pour une entreprise de technologie pharmaceutique : une migration de framework, une fonctionnalité de bout en bout, et TypeScript pour toute l’équipe."
+          "summary": "Un logiciel de laboratoire pour une entreprise de technologie pharmaceutique : une recherche avec les chimistes qui l’utilisaient, un éditeur de procédé et des tableaux de bord en temps réel, un passage à Vue 3, et TypeScript pour toute l’équipe."
         },
         "toronto": {
           "name": "Toronto",
           "span": "{roles}",
-          "summary": "D’abord le client d’une plateforme sportive à Mississauga, puis une plateforme iGaming multimarque : cinq marques sur une seule base de code."
+          "summary": "D’abord l’application web d’une startup sportive à Mississauga, en tant que seul développeur frontend ; puis des composants d’UI kit et deux refontes de marque pour une plateforme iGaming à cinq marques."
         }
       },
       "note": {
@@ -372,6 +372,8 @@
         "languages": "Langages",
         "frameworks": "Frameworks",
         "ui": "UI | Styles",
+        "state": "État | Formulaires",
+        "design": "Design | Qualité",
         "api": "API | Données",
         "testing": "Tests",
         "devops": "DevOps | Outils",
@@ -443,7 +445,7 @@
       "label": "Cartouche",
       "drawnBy": "Dessiné par",
       "role": "Rôle",
-      "roleValue": "Frontend / Fullstack",
+      "roleValue": "Développeur frontend",
       "rev": "Rév.",
       "location": "Lieu",
       "locationValue": "Toronto (ON)",
@@ -647,46 +649,58 @@
   "experience": {
     "brightit": {
       "role": "Développeur Frontend",
-      "about": "Prestataire pour Soft2Bet, opérateur iGaming qui gère plusieurs marques grand public sur des marchés réglementés d’Amérique du Nord et d’Europe.",
+      "about": "Opérateur iGaming qui gère plusieurs marques grand public sur des marchés réglementés d’Amérique du Nord et d’Europe.",
       "points": [
-        "Développement de fonctionnalités et revue de code sur cinq marques en production.",
-        "Travail dans un monorepo : logique métier partagée, bibliothèque UI Kit et gabarit d’application par marque.",
-        "Déploiements en test et en production via GitLab CI/CD."
+        "Interface de 5 marques en production sur une bibliothèque commune — logique métier et UI kit distribués en paquets npm — chaque marque avec son propre thème à partir des mêmes composants, via des design tokens SCSS, sur 5 points de rupture.",
+        "2 refontes de marque livrées avec l’équipe — environ 40 à 50 nouveaux composants chacune — et l’interface d’une nouvelle marque construite de zéro à partir des maquettes Figma, en réglant les cas limites de mise en page directement avec les designers.",
+        "Accessibilité intégrée à l’UI kit commun : balisage sémantique, attributs ARIA, navigation au clavier et gestion du focus dans les fenêtres modales.",
+        "Interfaces de campagnes saisonnières pour 3 marques — bannières, sections promotionnelles, fenêtres modales sur mesure — et intégration des fonctionnalités avec les API REST du backend et le CMS interne.",
+        "Revue de code quotidienne aux côtés des équipes backend, design, QA et métier.",
+        "Responsable des déploiements en test et en production pour les 5 marques, avec 1 à 2 mises en production par semaine.",
+        "Automatisation d’une tâche manuelle récurrente de 25 minutes — la mise à jour des versions de la bibliothèque commune dans les projets des marques — avec un sous-agent IA créé dans Claude Code et Cursor ; elle tourne désormais seule en 3 minutes environ."
       ]
     },
     "fitofan": {
-      "role": "Développeur Full Stack",
+      "role": "Développeur full-stack",
       "about": "Startup de plateforme sportive : tournois, clubs et profils d’athlètes.",
       "points": [
-        "Développement du client d’une plateforme sportive en Next.js et TypeScript.",
-        "Conception de la couche d’API derrière une passerelle OAuth.",
-        "Travail direct avec le design et le backend."
+        "Responsable du frontend en tant que seul développeur frontend, choix de la stack et de l’architecture client : Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui avec des variantes de composants (cva), Zustand, TanStack Query, React Hook Form avec Zod ; déploiement sur Vercel.",
+        "10 fonctionnalités clés livrées — authentification, création et réglages du profil, inscription et pages d’équipe, recherche, création et pages d’événements — avec le designer, les développeurs backend et le product owner, de l’idée à la mise en production.",
+        "Conception d’un système de formulaires en plusieurs étapes adopté par l’équipe : des champs validés et des modules de stockage optionnels (Zustand pour l’état du formulaire, IndexedDB pour les images) qui conservent la saisie après un rechargement ; un nouveau formulaire s’assemblait en quelques minutes.",
+        "États de chargement, d’erreur et vides pour les données d’API côté client, et notifications du navigateur pour l’activité sur le compte de l’utilisateur.",
+        "Mise en place de Storybook comme référence de l’équipe pour les composants de l’UI kit, configuration d’ESLint et de Prettier, et participation aux revues de PR de toute l’équipe.",
+        "Backend de l’inscription des utilisateurs et des équipes en NestJS : endpoints et contrats d’API, validation par DTO, TypeORM et SQL sur PostgreSQL, authentification JWT via Supabase Auth, documentés dans Swagger/OpenAPI."
       ]
     },
     "innopharma": {
-      "role": "Développeur Full Stack",
+      "role": "Développeur full-stack",
       "about": "Entreprise de technologie pharmaceutique qui fabrique des équipements de granulation de laboratoire et le logiciel qui pilote et automatise le procédé.",
       "points": [
-        "Migration d’AngularJS vers Vue + TypeScript : +27 % de performances, débogage et développement 3× plus rapides.",
-        "Livraison d’une nouvelle fonctionnalité produit de bout en bout.",
-        "Mise en place des permissions sur OAuth 2.",
-        "Deux formations TypeScript données à l’équipe.",
-        "Automatisation de processus de laboratoire avec un chimiste ; Docker + Jenkins."
+        "Travail direct avec les utilisateurs du produit — les chimistes et l’équipe du laboratoire : entretiens sur leurs tâches et leurs difficultés, observation du procédé et cartographie de leurs flux de travail avant le développement.",
+        "Responsable de l’éditeur en glisser-déposer qui configure le procédé de granulation automatisé — étapes, réglages fins de chaque étape et règles entre elles — de la découverte au lancement : conçu, maquettes testées avec les chimistes, itérations sur leurs retours, livré dans le thème visuel existant du produit.",
+        "Conception et développement de tableaux de bord denses en données, avec des graphiques Chart.js en temps réel pendant un cycle, ses résultats et son historique, pour suivre un cycle et revoir les précédents.",
+        "Prototypes fonctionnels pour valider les idées avec le métier avant le développement complet.",
+        "Deux formations TypeScript proposées et données à l’équipe.",
+        "Migration du client d’AngularJS vers Vue 3 et TypeScript, avec un rendu 27 % plus rapide, et configuration de son build Vite et TypeScript.",
+        "Intégration du client au serveur OAuth 2.0 de l’entreprise et mise en place des permissions par rôle.",
+        "Extension d’un backend Node.js (Express) multiservice : nouveaux endpoints REST, modèles Mongoose et optimisation de requêtes MongoDB lentes, documentés dans Swagger/OpenAPI.",
+        "Tests d’interface de bout en bout en Python avec Selenium, exécutés comme étape de la CI."
       ]
     },
     "goracio": {
       "role": "Développeur Frontend",
       "about": "Studio de web design à cycle complet : du cahier des charges au design et au site livré.",
       "points": [
-        "Plus de 10 projets livrés en React.",
-        "Optimisation d’un site sous CMS : +31 % de performances.",
-        "Développement de fonctionnalités pour des sites sous CMS."
+        "Plus de 10 projets clients livrés en React avec Redux et MUI, dont des catalogues et des pages produit e-commerce, en travaillant directement avec les designers du studio.",
+        "Fonctionnalités pour des sites clients sous WordPress, et le score Lighthouse d’un site relevé de 31 points."
       ]
     },
     "distributed-lab": {
-      "role": "Chercheur web",
+      "role": "Stagiaire en recherche",
       "about": "Startup blockchain qui développe ses propres plateformes blockchain.",
-      "points": []
+      "points": [
+        "Veille sur les nouvelles technologies pour les produits blockchain de l’entreprise et rapports avec les conclusions clés pour l’équipe technique."
+      ]
     },
     "khpi": {
       "role": "Licence (BSc), informatique",

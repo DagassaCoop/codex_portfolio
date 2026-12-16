@@ -125,7 +125,7 @@ On every page, after the page's own sections (`LocaleLayout`). Copy from the Hom
 | Landmark name "Title block" | copy | `layout.footer.label` | [done] |
 | Cell labels Drawn by / Role / Rev. / Location / Source | copy | `layout.footer.{drawnBy,role,rev,location,source}` | [done] |
 | Author name | data | `siteConfig.author.name` | [done] |
-| Role "Frontend / Fullstack" | copy | `layout.footer.roleValue` | [done] |
+| Role "Frontend developer" | copy | `layout.footer.roleValue` | [done] |
 | Revision "B · 2026" | data | `siteConfig.revision`; `siteConfig.revisionYear` = the year of the build | [done] |
 | Location "Toronto, ON" | copy | `layout.footer.locationValue` | [done] |
 | Source link "GitHub ↗" (new tab) | data + copy | `siteConfig.links.source`; `layout.footer.sourceLink` (the ↗ is decor in the component), name `layout.newTab` | [done] |
@@ -149,7 +149,7 @@ Copy is taken from the Home design for now; it will be rewritten (decided 2026-1
 | Cursor coordinates "X 0412 · Y 0288" | decor (`aria-hidden`), live | `components/cursor-coordinates` | [done] |
 | h1: the author's name (screen readers; the drawing shows it) | data | `siteConfig.author.name` | [done] |
 | Constructed name drawing (outlines, construction lines, dimensions in real px) | decor (`aria-hidden`), labels not translated | `components/constructed-name` (outlines in `constructedName.paths.ts`), live px in its `components/name-dimensions` | [done] |
-| Role "Frontend & Fullstack developer" | copy | `home.hero.role` | [done] |
+| Role "Frontend developer" | copy | `home.hero.role` | [done] |
 | Dimension "520 PX" | decor | `Hero.tsx` | [done] |
 | Lead | copy | `home.hero.lead` | [done]. ⚠ mentions brands (PROJECT_OVERVIEW.md §5 concept rule); to be rewritten |
 | Badges "Available for work" / "Not available", "Toronto, ON · UTC−5" | data + copy | `siteConfig.available`; `home.hero.{available,unavailable,location}` | [done] |
@@ -276,8 +276,8 @@ In the shared first section of inner pages, `src/widgets/page-intro` (also used 
 | Content | Kind | Where | Status |
 | --- | --- | --- | --- |
 | Folio "Fol. 03", sheet label "Auctor · About the author", breadcrumb "Codex / Fol. 03 · About", h1 "About" | copy | `aboutPage.intro.{folio,sheet,breadcrumb.*,title}` | [done] |
-| Dimension "DMYTRO BONDAR · FRONTEND / FULLSTACK" | copy + data (decor, `aria-hidden`) | `aboutPage.intro.dimension` (`{name}` ← `siteConfig.author.name`), upper-cased | [done] |
-| Lead and two paragraphs | copy | `aboutPage.intro.{lead,body}` (`body` is an array, read with `t.raw`) | [done]. ⚠ The second paragraph mentions the multi-brand platform and the brand template (concept rule covers only the hero and illustrations) |
+| Dimension "DMYTRO BONDAR · FRONTEND DEVELOPER" | copy + data (decor, `aria-hidden`) | `aboutPage.intro.dimension` (`{name}` ← `siteConfig.author.name`), upper-cased | [done] |
+| Lead and two paragraphs | copy | `aboutPage.intro.{lead,body}` (`body` is an array, read with `t.raw`) | [done]. From the résumé (COPY_LOG.md §3, 2026-12-15). ⚠ The second paragraph mentions the five-brand platform (concept rule covers only the hero and illustrations) |
 | Facts: Based in, Experience, Core stack, Education (list name "In brief") | copy + data | `aboutPage.intro.facts.*`; Core stack from `siteConfig.stack.main` | [done]. "4+ years · 3 countries" is copy, not computed |
 | Availability badge, "CV · PDF ↓" (downloads) | data + copy | `siteConfig.available`; `aboutPage.intro.{available,unavailable,cv}`; `siteConfig.links.cv` | [done]. "My path ↓" (Primary) removed 2026-11-27: one Primary per screen (DESIGN.md §0.6) |
 | Marginalia "— chi costruisce le fondamenta." | decor (Italian, `aria-hidden`), not translated | `MARGINALIA` in `Bio.tsx` | [done] |
@@ -296,7 +296,7 @@ Desktops: a plate carrée map (Ukraine → Ireland → Canada) with the route an
 | Legend: country, move, coastline, border; "3 countries · 2018 — 2026" | copy + data | `aboutPage.path.legend.*` | [done] |
 | File (dialog): "Loc. I · Kharkiv · 49.99° N · 36.23° E", the country (title), "Close the file" | copy + data | `aboutPage.path.file.{label,close}`, `cities.<key>.name`, `coords` in the model | [done] |
 | File body: years · what they were ("Studies and the first commercial work", or the length, or "2 roles"), outlined numeral (decor), summary | copy + data | `aboutPage.path.cities.<key>.{span,summary}` (`span` takes `{length}` / `{roles}`) | [done] |
-| Each job: "01 · Contract, full-time · On-site", company (h4), role, dates · length (· place when the city has several jobs), points, stack | data + copy | `experience` entries; `experience.<id>.{role,points}`; units, formats and employment from `home.experience` | [done] |
+| Each job: "01 · Contract, full-time · On-site", company (h4), role, dates · length (· place when the city has several jobs), points | data + copy | `experience` entries; `experience.<id>.{role,points}`; units, formats and employment from `home.experience` | [done]. No stack badges since 2026-12-15, as on Home |
 | "Also in Ukraine": years, school / company, role · dates · length | data + copy | `cities[].also`; `aboutPage.path.file.also` | [done] |
 | "Tavole from here": kit Item links (numeral · title · years ↗) → `/projects#tav-v` | data + copy | projects with the city's `country`; `aboutPage.path.file.tavole`; titles `projects.<slug>.title` | [done]. Were outline-badge links until 2026-11-27 |
 | Foot: "Other countries" (Prev / Next named by the neighbouring country, "Start" / "Now" at the ends), "All projects →" | copy | `aboutPage.path.file.{others,start,now,allProjects}` | [done] |
@@ -307,9 +307,9 @@ Desktops: a plate carrée map (Ukraine → Ireland → Canada) with the route an
 
 | Content | Kind | Where | Status |
 | --- | --- | --- | --- |
-| Folio "Fol. 03.2", h2 "Toolbox", "Instrumenta · 40 tools" | copy + data | `aboutPage.toolbox.{folio,title,sheet}`; the count from `toolbox` | [done] |
-| "By kind · 7 drawers", "In production and in my own projects" | copy + data | `aboutPage.toolbox.{drawers,note}` | [done] |
-| Drawers: letter A–G (decor), kind (h4), tools (badges) | data + copy | `src/pages/about/model/toolbox.ts` (names not translated); kinds `aboutPage.toolbox.kinds.<kind>` | [done] |
+| Folio "Fol. 03.2", h2 "Toolbox", "Instrumenta · 44 tools" | copy + data | `aboutPage.toolbox.{folio,title,sheet}`; the count from `toolbox` | [done] |
+| "By kind · 9 drawers", "In production and in my own projects" | copy + data | `aboutPage.toolbox.{drawers,note}` | [done] |
+| Drawers: letter A–I (decor), kind (h4), tools (badges) | data + copy | `src/pages/about/model/toolbox.ts` (names not translated; the résumé's skills, COPY_LOG.md §3); kinds `aboutPage.toolbox.kinds.<kind>` (`languages`, `frameworks`, `ui`, `state`, `design`, `api`, `testing`, `devops`, `ai`) | [done] |
 
 ### Fol. 03.3 · Education — `src/pages/about/ui/education` [done]
 

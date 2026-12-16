@@ -11,7 +11,8 @@
 ## 1. Positioning
 
 - **Reader:** recruiters and engineering managers in Toronto / the GTA and in remote Canadian teams, deciding in 10–20 seconds whether to call.
-- **Title:** Full-stack developer (sentence case in copy) / Full-Stack Developer (title case: `<title>`, résumé, LinkedIn). No seniority word (the author's decision, 2026-11-29).
+- **Title:** Frontend developer (sentence case in copy) / Frontend Developer (title case: `<title>`). No seniority word. Changed from "Full-stack developer" on 2026-12-15 (the author's decision), following the résumé `CareerNavigator/cv/frontend-cv-038.md`. Job titles in the timeline stay as they were (Full-Stack Developer at Fitofan and Innopharma).
+- **Source for experience, biography and skills:** the résumé `frontend-cv-038.md` (2026-12-15): design and code as one job, research with users, accessible UI kits, data-dense dashboards.
 - **Not "Engineer"** as the author's own title: protected in Ontario (PEO) without a P.Eng licence.
 - **Looking for:** full-time roles; on-site, hybrid or remote.
 - **AI:** AI-assisted delivery only (Claude Code, context files, subagents, MCP; a step-by-step plan, git flow, automated tests at every stage, the author's own review). **No AI features shipped in a product yet**: never claim RAG, embeddings, streaming, tool calling or evals until the AI pet project exists.
@@ -60,6 +61,7 @@ Use only these (and the data files) in copy; anything else is a `TODO(content)`.
 | New brand at BrightIT | One of the 5 production brands | 2026-11-29 |
 | Innopharma wording | "Pharma-technology company" (confirmed) | 2026-11-29 |
 | Timeline conventions | Jobs outside Canada show the country only; Canadian jobs the city. Employment type shown only for contracts. Titles "Full-Stack Developer" | 2026-11-29 |
+| Résumé `frontend-cv-038.md` (the author's) | All its experience points, its summary and its skills. New against the rows above: **BrightIT:** shared core library consumed as npm packages, SCSS design tokens, 5 breakpoints; a new brand's UI built from scratch from Figma; accessibility in the UI kit (semantic markup, ARIA, keyboard, focus in modals); REST APIs and an in-house CMS; an AI subagent (Claude Code / Cursor) that turned a 25-minute manual version update into ~3 minutes. **Fitofan:** Next.js App Router, shadcn/ui with cva variants, TanStack Query, Vercel; 10 core features; a multi-step form system the team adopted (Zustand, IndexedDB); Storybook, ESLint, Prettier; NestJS backend for user and team registration with DTO validation, TypeORM, JWT via **Supabase Auth** (not Firebase), Swagger. **Innopharma:** interviews and observation of the chemists; owned the drag-and-drop process editor from discovery to launch (designed it, tested mockups); real-time Chart.js dashboards; prototypes; Vue 3 + Vite build; role-based permissions; Mongoose and slow MongoDB queries; Python Selenium E2E tests in CI. **Goracio:** Redux, MUI, e-commerce catalogs and product pages, worked with the studio's designers | 2026-12-15 |
 
 ---
 
@@ -67,25 +69,22 @@ Use only these (and the data files) in copy; anything else is a `TODO(content)`.
 
 ### Home (follow-ups of the 2026-11-29 rewrite)
 
-- [ ] **About's city files** (`RoleSection.tsx`) still show the stack badges per job: remove them there too, as on Home? The same `RoleSection` shows "Contract, full-time · On-site" and no company line.
-- [ ] Fitofan: the point names **Firebase**, the author's answer names **Supabase**. Both, or which one?
 - [ ] Fitofan: a testing point is still missing (testing was done there). Draft: "Wrote unit, component and end-to-end tests for the client." Confirm the kinds of tests before adding it.
-- [ ] Innopharma "Worked with a chemist to automate lab workflows.": what was automated? Without it the point is weak; keep, rewrite or drop.
 - [ ] BrightIT "Contract, full-time": keep "full-time" or show only "Contract"? (The rule: employment type only for contracts.)
 - [ ] **Badges:** "Available now · full-time" follows `siteConfig.available`; switch it to `false` once hired. Keep the work permit's expiry date ready for recruiters (not on the site). Check that three badges wrap cleanly at 768 and 360.
 - [ ] **AI pet project** (the author will build it): then revisit `home.hero.lead`, the `aiDelivery` direction, and the Rota's AI labels (`home.hero.rota.ring.{bottom,left}` "CONTEXT · EMBEDDINGS", "PROMPT · STREAM"; `parts.ai.tags` "MODELS · CONTEXT · AGENTS"). Until then they hint at experience the author does not have.
 - [ ] Hero marginalia "— ogni marca, una sola macchina." (`MARGINALIA` in `Hero.tsx`) is about brands and no longer matches the hero. Decor: the author decides.
 - [ ] Check the layout: the stack strip is now 6 + 13 badges (was 5 + 6); BrightIT has 6 points and Innopharma 6; the spec label "Lighthouse score, WordPress site" is longer (may wrap); the timeline has no badges now.
 - [ ] BrightIT "at least 2 features per person": per what period (not used).
-- [ ] Fitofan bullet 1 lists 8 technologies. Shorter option: "…sole frontend developer, in Next.js and TypeScript with Tailwind CSS, Zustand and Firebase."
+- [ ] Fitofan bullet 1 lists 10 technologies (from the résumé, 2026-12-15); BrightIT now has 7 points, Fitofan 6, Innopharma 9. Check the Home timeline and the city files for length; shorten for the site if they read as a wall of text.
 - [ ] The company line (`experience.<id>.about`) is shown on Home only. About's city files (`RoleSection.tsx`) could show it too: the main session decides. Check its look (italic, `--ink-2`, 14px, between the meta line and the points) against DESIGN.md.
-- [ ] The résumé (`public/cv.pdf`) still has the Fitofan OAuth gateway and Redis, and "Lead code reviews" at BrightIT: fix it there too.
 
 ### Other pages and global elements
 
-- [ ] **Title everywhere:** `aboutPage.intro.dimension`, `projectsPage.notebook.titlePage.signature` ("Frontend / Fullstack" → "Full-stack developer"); `projects.{sports-platform,innopharma-migration}.role` "Full Stack Developer" → "Full-Stack Developer".
+- [ ] **Title everywhere** (now "Frontend developer", 2026-12-15): `projectsPage.notebook.titlePage.signature` is still "Frontend / Fullstack" (the stashed projects work sets it to "Full-stack developer": make it "Frontend developer" when it is restored).
+- [ ] **Frontend positioning vs Home:** What I do (`home.services`) still leads with "Full-stack features", and the Rota drawing in the hero is Client / Server / Database / AI. Reorder or rewrite the directions for a frontend developer; the Rota is decor, the author decides.
 - [ ] **CV → Résumé:** `aboutPage.intro.cv` ("CV · PDF" → "Résumé · PDF"; the rail and the contact section already say "Résumé").
-- [ ] **About:** add the working language ("Working language: English", e.g. as a fact in `aboutPage.intro.facts`; needs the author's languages and a code change). `aboutPage.intro.body[1]` "Today I work on a multi-brand iGaming platform" is out of date (left in October 2026). Core stack now shows 6 items from `siteConfig.stack.main`.
+- [ ] **About:** add the working language ("Working language: English", e.g. as a fact in `aboutPage.intro.facts`; needs the author's languages and a code change). Core stack shows 6 items from `siteConfig.stack.main` (now TypeScript, React, Next.js, Vue, Tailwind CSS, Node.js).
 - [ ] **American spelling:** `projects.life-focus-tree.challenge` "neighbours"; `projects.studio-sites.contribution` "optimised"; `projects.studio-sites.stack` "Optimisation".
 - [ ] **Projects** (placeholders, to be gone through with the author):
   - `projects.sports-platform.*` describes an OAuth gateway and an API layer: wrong (see §3, Fitofan); `projects.ts` stack too.
@@ -99,7 +98,8 @@ Use only these (and the data files) in copy; anything else is a `TODO(content)`.
 
 ### FR (draft, to update after EN is final)
 
-- [ ] EN changed, FR still old: `meta.{title,description}`; `home.hero.{role,lead,available,location,downloadCv}`; `home.services.dimension` ("1 INGÉNIEUR"); `home.services.directions.aiDelivery.text` (now a noun phrase); `home.experience.spec.rows.{projects,performance}`, `rows.countries.note`; `layout.rail.{cv,cvTip}`; `layout.footer.roleValue`; `contact.links.cv`; `experience.{brightit,fitofan,innopharma,goracio}.points`; `experience.{fitofan,innopharma}.role`; `experience.distributed-lab.{role,about,points}`.
+- [ ] EN changed, FR still old: `home.hero.{available,location,downloadCv}`; `home.services.dimension` ("1 INGÉNIEUR"); `home.services.directions.aiDelivery.text` (now a noun phrase); `home.experience.spec.rows.{projects,performance}`, `rows.countries.note`; `layout.rail.{cv,cvTip}`; `contact.links.cv`; `experience.distributed-lab.about`.
+- [ ] Written as a first FR draft on 2026-12-15 (from the résumé): `meta.{title,description}`; `home.hero.{role,lead}`; `layout.footer.roleValue`; `aboutPage.intro.{dimension,lead,body}`; `aboutPage.path.cities.{dublin,toronto}.summary`; `aboutPage.toolbox.kinds.{state,design}`; `experience.*.{about,role,points}`.
 - [ ] Written as a first FR draft (keys renamed or added): `home.hero.workPermit`; `home.services.directions.{fullstack,frontend,aiDelivery}`; `home.experience.spec.rows.canada`.
 
 ### Context files (main session)
@@ -111,6 +111,19 @@ Use only these (and the data files) in copy; anything else is a `TODO(content)`.
 ---
 
 ## 5. Work log
+
+### 2026-12-15 — Frontend positioning; experience, biography and skills from the résumé
+- **Status:** [done]. `typecheck`, `lint`, `lint:css`, `lint:fsd`, `format:check`, `build` pass; no visual check yet.
+- **What:**
+  - Title "Frontend developer" (§1): `meta.{title,description}`, `home.hero.{role,lead}`, `layout.footer.roleValue`, `aboutPage.intro.dimension`.
+  - Experience: every job's points from `frontend-cv-038.md` (BrightIT 7, Fitofan 6, Innopharma 9, Goracio 2, Distributed Lab 1); BrightIT's company line without the capitalized "IGaming".
+  - About: lead and both paragraphs rewritten (the past BrightIT job is no longer "today"); Dublin and Toronto city summaries.
+  - Toolbox: the résumé's skills in 9 drawers (A–I): two new kinds, `state` "State | Forms" and `design` "Design | Quality". The old list named this site's own tools (Base UI, Pothos, GraphQL Yoga, Better Auth, Steiger, …).
+  - Core stack (`siteConfig.stack.main`): Tailwind CSS in, NestJS moved to "Also used".
+  - FR: a first draft of every value above.
+  - `public/cv.pdf` replaced by the PDF of `frontend-cv-038.md` (`Job Search/Резюме/Отклики/frontend-cv-038.pdf`, the same text). The old PDF's Fitofan OAuth gateway, Redis and "Lead code reviews" are gone with it. The PDF's own title is "Frontend Engineer" (the site says "Frontend developer", §1) and it shows the phone number.
+- **Where:** `messages/{en,fr}.json`; `src/pages/about/model/toolbox.ts`; `src/shared/config/site.ts`; `public/cv.pdf`.
+- **Follow-ups:** §4 (title on the projects notebook, What I do vs the new title, points length).
 
 ### 2026-11-29 — Home re-audit applied
 - **Status:** [done], verification pending (`typecheck`, `lint`, `lint:css`, `build`, a visual check)

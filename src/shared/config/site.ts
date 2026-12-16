@@ -27,8 +27,9 @@ export const siteConfig = {
    * Names are not translated.
    */
   stack: {
-    main: ['TypeScript', 'React', 'Next.js', 'Vue', 'Node.js', 'NestJS'],
+    main: ['TypeScript', 'React', 'Next.js', 'Vue', 'Tailwind CSS', 'Node.js'],
     other: [
+      'NestJS',
       'PostgreSQL',
       'MongoDB',
       'Supabase',
@@ -36,7 +37,6 @@ export const siteConfig = {
       'Express',
       'GraphQL',
       'Prisma',
-      'Tailwind CSS',
       'AWS',
       'Vitest',
       'Playwright',

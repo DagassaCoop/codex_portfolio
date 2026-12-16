@@ -22,7 +22,7 @@
 _A snapshot. Overwrite it, don't append to it._
 
 - **Phase:** M6 About (on branch `ui/projects`). M4 Projects, M3 Home and M7 stage 1 are done and waiting for review.
-- **Now:** the Projects page is brought in line with DESIGN.md (2026-11-29, as About was), with two new kit components (`Contents`, `Empty` with its inline variant); M4 and M6 are waiting for review. Still open from that audit: the figure frames vs `AspectRatio`, and whether the h3s keep `.cx-h2` / `.cx-display`.
+- **Now:** the site is repositioned as "Frontend developer" (2026-12-15). Experience, the About biography and the Toolbox now follow the résumé `frontend-cv-038.md` (COPY_LOG.md §5). The real-projects work (2026-11-30) is in `git stash` ("WIP real projects"). When it is restored, expect conflicts in `messages/en.json` (`experience.{brightit,fitofan}.points`: keep the new ones) and in `context/COPY_LOG.md`. M4 and M6 are waiting for review. Still open from the Projects audit: the figure frames vs `AspectRatio`, and whether the h3s keep `.cx-h2` / `.cx-display`.
 - **Next:** reviews of M4 and M6; then M8 (command palette) or M9 (404). Waiting on the author: the portrait, the certificates (names, issuers, years, URLs, scans), real project URLs (Tav. I, II, IV, V), drawings (Tav. IV–VII). M7 stage 2 (Resend) waits for the API key and domain. Stages are done one at a time, each reviewed before the next (Decisions, 2026-11-21).
 - **Blocked by:** nothing.
 
@@ -60,6 +60,13 @@ _One entry per meaningful step. Template:_
 ```
 
 <!-- entries below, newest first -->
+
+### 2026-12-15 — Frontend positioning; experience, About and Toolbox from the résumé
+- **Status:** [done]
+- **What:** title "Frontend developer" in meta, hero, footer and the About dimension; every job's points, the biography, the Dublin / Toronto city summaries and the Toolbox (9 drawers, new kinds `state` and `design`) from `frontend-cv-038.md`; core stack with Tailwind CSS. About's city files no longer render `entry.stack` (removed from the data in 47b8d6e, which broke `typecheck`). Copy details: COPY_LOG.md §5.
+- **Where:** `messages/{en,fr}.json`; `src/pages/about/model/toolbox.ts`; `src/shared/config/site.ts`; `src/pages/about/ui/my-path/components/city-file/components/role-section/RoleSection.{tsx,module.css}`.
+- **Verified:** `typecheck`, `lint`, `lint:css`, `lint:fsd`, `format:check`, `build`. No visual check (hero lead, 9 drawers, longer point lists).
+- **Follow-ups:** What I do still leads with full-stack; the projects notebook signature (COPY_LOG.md §4).
 
 ### 2026-11-29 — Projects audit, part 2: Contents and Empty in the kit; grid, ruling and edges settled
 - **Status:** [done]
@@ -717,6 +724,11 @@ _Decisions made during development that are not, or not yet, in the spec docs. T
 ```
 
 <!-- entries below, newest first -->
+
+### 2026-12-15 — The site's title is "Frontend developer"
+- **Context:** the author asked to bring experience and the description in line with the résumé `frontend-cv-038.md`, titled "Frontend Engineer"; the site said "Full-stack developer" (2026-11-29).
+- **Decision:** "Frontend developer" (the author's choice). Not "Engineer" (PEO in Ontario). Job titles in the timeline stay as they were.
+- **Affects:** `context/COPY_LOG.md` §1; `messages/{en,fr}.json`.
 
 ### 2026-11-29 — Projects follows the kit; the notebook's motion and the sheet grid join the kit
 - **Context:** a DESIGN.md audit of the Projects page found the same kinds of differences as on About (a shadow on a static list, type and spacing off the kit's scale, a hand-built table, glyph arrows, 36px buttons on phones) plus values the kit did not have: the leaf turn (820ms, its own easing), the slide (360ms), a grid in sepia at 16%, dotted leader lines.

@@ -24,7 +24,3 @@
 .points > li::marker {
   color: var(--sanguine);
 }
-
-.stack {
-  margin-top: 4px;
-}

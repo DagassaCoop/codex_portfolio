@@ -1,14 +1,14 @@
 {
   "meta": {
-    "title": "Dmytro Bondar — Full-Stack Developer",
-    "description": "Dmytro Bondar, full-stack developer in Toronto, ON. TypeScript, React and Node.js, from the UI to the database. Open to full-time roles."
+    "title": "Dmytro Bondar — Frontend Developer",
+    "description": "Dmytro Bondar, frontend developer in Toronto, ON. React, TypeScript and Next.js: UI kits, accessible interfaces and product dashboards. Open to full-time roles."
   },
   "home": {
     "hero": {
       "folio": "Fol. 01",
       "sheet": "Frontispiece · Home",
-      "role": "Full-stack developer",
-      "lead": "I build web apps in TypeScript — React, Next.js and Node.js — from the UI to the database, with AI coding agents and tests at every step.",
+      "role": "Frontend developer",
+      "lead": "I build production interfaces in React, TypeScript and Next.js — UI kits, accessible components and dashboards — where design and code are one job.",
       "available": "Available now · full-time",
       "unavailable": "Not available",
       "location": "Toronto, ON · ET",
@@ -277,11 +277,11 @@
         "current": "Fol. 03 · About"
       },
       "title": "About",
-      "dimension": "{name} · Frontend / Fullstack",
-      "lead": "I’m Dmytro — a frontend and fullstack developer who builds the parts of a product that other people build on.",
+      "dimension": "{name} · Frontend developer",
+      "lead": "I’m Dmytro — a frontend developer who builds production interfaces in React, TypeScript and Next.js, where design and code are one job.",
       "body": [
-        "I studied computer science in Kharkiv and started at a design studio, shipping React sites for clients. In Dublin I worked on lab software: I moved the product from AngularJS to Vue and TypeScript, and taught the team TypeScript along the way.",
-        "Since 2025 I’ve lived in Toronto. Today I work on a multi-brand iGaming platform — one monorepo with shared business logic, a UI Kit and a template every brand is built from. I care about clear architecture, interfaces where every state is designed, and code the next developer can read."
+        "I studied computer science in Kharkiv and started at a web design studio, turning its designers’ work into React sites for 10+ clients. In Dublin I worked on lab software for a pharma-technology company: I interviewed the chemists who used it, designed and shipped a drag-and-drop process editor and real-time dashboards, moved the client from AngularJS to Vue and TypeScript, and taught the team TypeScript along the way.",
+        "Since 2025 I’ve lived in Toronto. I built a sports startup’s web app as its sole frontend developer, including a multi-step form system the team adopted, then UI for a five-brand iGaming platform: shared, accessible UI kit components and two brand redesigns. I use Claude Code and Cursor every day, and I own the quality of what ships."
       ],
       "facts": {
         "label": "In brief",
@@ -337,12 +337,12 @@
         "dublin": {
           "name": "Dublin",
           "span": "{length}",
-          "summary": "Lab software for a pharma-technology company: a framework migration, a feature end to end, and TypeScript for the whole team."
+          "summary": "Lab software for a pharma-technology company: research with the chemists who used it, a process editor and real-time dashboards, a move to Vue 3, and TypeScript for the whole team."
         },
         "toronto": {
           "name": "Toronto",
           "span": "{roles}",
-          "summary": "A sports platform client in Mississauga first, then a multi-brand iGaming platform: five brands from one codebase."
+          "summary": "A sports startup’s web app in Mississauga first, as its sole frontend developer; then UI kit components and two brand redesigns for a five-brand iGaming platform."
         }
       },
       "note": {
@@ -372,6 +372,8 @@
         "languages": "Languages",
         "frameworks": "Frameworks",
         "ui": "UI | Styling",
+        "state": "State | Forms",
+        "design": "Design | Quality",
         "api": "API | Data",
         "testing": "Testing",
         "devops": "DevOps | Tools",
@@ -443,7 +445,7 @@
       "label": "Title block",
       "drawnBy": "Drawn by",
       "role": "Role",
-      "roleValue": "Full-stack developer",
+      "roleValue": "Frontend developer",
       "rev": "Rev.",
       "location": "Location",
       "locationValue": "Toronto, ON",
@@ -647,52 +649,57 @@
   "experience": {
     "brightit": {
       "role": "Frontend Developer",
-      "about": "IGaming operator running multiple consumer brands across regulated North American and European markets.",
+      "about": "iGaming operator running multiple consumer brands across regulated North American and European markets.",
       "points": [
-        "Delivered features across 5 production brands from a shared monorepo: business-logic and UI kit libraries plus a per-brand app template.",
-        "Shipped 2 redesigns and 1 new brand with the team; each redesign meant about 40–50 new components.",
-        "Built seasonal campaigns for 3 brands — Halloween, New Year, summer: banners, promo sections and custom modals.",
-        "Owned test and production deployments for all 5 brands, with 1–2 production releases a week; customized the GitLab CI/CD pipelines and fixed recurring failures.",
-        "Reviewed code daily and integrated features with backend APIs, working in Scrum with backend, design, QA and business teams.",
-        "Used AI tools to automate routine tasks and analyze the existing codebase."
+        "Built UI for 5 production brands on one shared core library — business logic and UI kit consumed as npm packages — theming each brand from the same UI kit components with SCSS design tokens, responsive across 5 breakpoints.",
+        "Shipped 2 brand redesigns with the team — about 40–50 new components each — and built a new brand’s UI from scratch from Figma designs, resolving layout edge cases and unusual breakpoints directly with the designers.",
+        "Built accessibility into the shared UI kit: semantic markup, ARIA attributes, keyboard navigation and focus management in modals.",
+        "Built seasonal campaign UI for 3 brands — banners, promo sections, custom modals — and integrated features with backend REST APIs and the company’s in-house CMS.",
+        "Reviewed code daily alongside backend, design, QA and business teams.",
+        "Owned test and production deployments for all 5 brands, with 1–2 production releases a week.",
+        "Automated a recurring 25-minute manual task — updating shared-library versions across brand projects — with an AI subagent built in Claude Code and Cursor; it now runs on its own in about 3 minutes."
       ]
     },
     "fitofan": {
       "role": "Full-Stack Developer",
       "about": "Sports platform startup: tournaments, clubs and athlete profiles.",
       "points": [
-        "Built the platform’s web app as the sole frontend developer: Next.js, TypeScript, Tailwind CSS, shadcn/ui, Zustand, React Hook Form with Zod, Firebase.",
-        "Developed NestJS endpoints for new client features: routes and controllers from the request to PostgreSQL, with validated data and new API contracts for the client.",
-        "Worked directly with the designer, backend developers and product owner to take features from concept to release."
+        "Led the frontend as the sole frontend developer and chose the stack and client architecture: Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui with custom component variants (cva), Zustand, TanStack Query, React Hook Form with Zod; deployed on Vercel.",
+        "Delivered 10 core product features — authentication, profile onboarding and settings, team registration and team pages, event search, creation and event pages — with the designer, backend developers and product owner, from concept to release.",
+        "Designed a reusable multi-step form system the team adopted: validated field components plus opt-in storage modules (Zustand for form state, IndexedDB for images) that keep user input across reloads; a new form took minutes to assemble.",
+        "Handled loading, error and empty states for API data on the client, and added browser notifications for activity on a user’s account.",
+        "Set up Storybook as the team’s reference for the UI kit components, configured ESLint and Prettier, and took part in whole-team PR reviews.",
+        "Built the backend for user and team registration in NestJS: endpoints and API contracts, DTO validation, TypeORM and SQL over PostgreSQL, JWT authentication via Supabase Auth, documented in Swagger/OpenAPI."
       ]
     },
     "innopharma": {
       "role": "Full-Stack Developer",
       "about": "Pharma-technology company that builds lab granulation equipment and the software that controls and automates the process.",
       "points": [
-        "Migrated the product from AngularJS to Vue and TypeScript: rendering 27% faster.",
-        "Built the dashboard that configures the automated granulation process: multiple stages, fine-grained settings at each stage and the logic between them.",
-        "Added new API endpoints to the Express server and deployed the frontend through Jenkins.",
-        "Integrated the client with the company’s OAuth 2.0 server and implemented permissions on top of it.",
-        "Ran two TypeScript trainings for the team.",
-        "Worked with a chemist to automate lab workflows."
+        "Worked directly with the product’s users — the in-house chemists and lab team: interviewed them about their tasks and pain points, observed how they ran the process and mapped their workflows before development.",
+        "Owned the drag-and-drop editor that configures the automated granulation process — stages, fine-grained settings at each stage and the rules between them — from discovery to launch: designed it, tested mockups with the chemists, iterated on their feedback and shipped it within the product’s existing visual theme.",
+        "Designed and built data-dense dashboards with real-time Chart.js charts of process data during a run, plus run results and run history, so the lab could follow a run and review past ones.",
+        "Built functional prototypes to validate ideas with the business before full implementation.",
+        "Proposed and ran two TypeScript trainings for the team.",
+        "Migrated the client from AngularJS to Vue 3 and TypeScript, making rendering 27% faster, and configured its Vite and TypeScript build setup.",
+        "Integrated the client with the company’s OAuth 2.0 server and implemented role-based user permissions on top of it.",
+        "Extended a multi-service Node.js (Express) backend: new REST endpoints, Mongoose models and optimization of slow MongoDB queries, documented in Swagger/OpenAPI.",
+        "Wrote Python Selenium end-to-end UI tests that ran as a CI stage."
       ]
     },
     "goracio": {
       "role": "Frontend Developer",
       "about": "Full-cycle web design studio: from the project brief to the design and the finished site.",
       "points": [
-        "Delivered 10+ client projects in React.",
-        "Raised the Lighthouse score of a WordPress site by 31 points.",
-        "Built features for WordPress client sites."
+        "Delivered 10+ client projects in React with Redux and MUI, including e-commerce product catalogs and product pages, working directly with the studio’s designers to turn their designs into finished sites.",
+        "Built features for WordPress client sites and raised one site’s Lighthouse score by 31 points."
       ]
     },
     "distributed-lab": {
       "role": "Research Intern",
       "about": "Startup building its own blockchain platforms.",
       "points": [
-        "Researched new technologies for the company’s blockchain products: read their documentation and analyzed what each one does.",
-        "Wrote reports with the key findings for the technical team, which made the integration decisions."
+        "Researched new technologies for the company’s blockchain products and wrote reports with the key findings for the technical team."
       ]
     },
     "khpi": {
